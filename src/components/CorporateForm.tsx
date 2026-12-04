@@ -1,15 +1,17 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 
 type Fields = {
   name: string;
   company: string;
   email: string;
   phone: string;
+  giftType: string;
   giftCount: string;
   budget: string;
   eventDate: string;
+  branding: string;
   details: string;
 };
 
@@ -18,20 +20,51 @@ const empty: Fields = {
   company: "",
   email: "",
   phone: "",
+  giftType: "employee-appreciation",
   giftCount: "",
   budget: "",
   eventDate: "",
+  branding: "",
   details: "",
 };
+
+const giftTypes = [
+  { value: "employee-appreciation", label: "Employee Appreciation" },
+  { value: "client-gifting", label: "Client Gifting" },
+  { value: "welcome-onboarding", label: "Welcome / Onboarding" },
+  { value: "real-estate", label: "Real Estate Closing" },
+  { value: "events", label: "Events & Experiences" },
+  { value: "holiday", label: "Holiday Programs" },
+  { value: "bulk", label: "Bulk Orders" },
+  { value: "branded", label: "Branded / Logo Programs" },
+];
 
 export default function CorporateForm() {
   const [fields, setFields] = useState<Fields>(empty);
   const [errors, setErrors] = useState<Partial<Record<keyof Fields, string>>>({});
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");
+  const [serverError, setServerError] = useState("");
+  const [deliveryConfigured, setDeliveryConfigured] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/inquiry")
+      .then((r) => r.json())
+      .then((data: { configured?: boolean }) => {
+        if (!cancelled) setDeliveryConfigured(Boolean(data.configured));
+      })
+      .catch(() => {
+        if (!cancelled) setDeliveryConfigured(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   function set<K extends keyof Fields>(key: K, value: string) {
     setFields((f) => ({ ...f, [key]: value }));
-    setSent(false);
+    setStatus("idle");
+    setServerError("");
   }
 
   function validate(): boolean {
@@ -56,14 +89,72 @@ export default function CorporateForm() {
     return Object.keys(next).length === 0;
   }
 
-  function onSubmit(e: FormEvent) {
+  async function onSubmit(e: FormEvent) {
     e.preventDefault();
     if (!validate()) return;
-    setSent(true);
+    setStatus("sending");
+    setServerError("");
+
+    try {
+      const giftLabel =
+        giftTypes.find((g) => g.value === fields.giftType)?.label ?? fields.giftType;
+      const res = await fetch("/api/inquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: "corporate",
+          fields: {
+            name: fields.name.trim(),
+            company: fields.company.trim(),
+            email: fields.email.trim(),
+            phone: fields.phone.trim(),
+            giftType: giftLabel,
+            giftCount: fields.giftCount,
+            budget: fields.budget.trim(),
+            eventDate: fields.eventDate,
+            branding: fields.branding.trim() || "Not specified",
+            details: fields.details.trim(),
+          },
+        }),
+      });
+      const data = (await res.json()) as { ok?: boolean; error?: string };
+      if (!res.ok || !data.ok) {
+        setStatus("failed");
+        setServerError(
+          data.error ||
+            "Your inquiry could not be delivered. Please try again later."
+        );
+        window.setTimeout(() => {
+          document.getElementById("corp-form-status")?.scrollIntoView({
+            behavior: "smooth",
+            block: "nearest",
+          });
+        }, 50);
+        return;
+      }
+      setStatus("sent");
+      setFields(empty);
+    } catch {
+      setStatus("failed");
+      setServerError(
+        "Network error — your inquiry was not sent. Check your connection and try again."
+      );
+    }
   }
 
   return (
     <form onSubmit={onSubmit} className="surface-panel space-y-4 p-6 sm:p-8" noValidate>
+      {deliveryConfigured === false && (
+        <p
+          className="rounded-sm border border-antique-rose/40 bg-rose-beige/50 px-4 py-3 text-sm text-deep-espresso/80"
+          role="status"
+        >
+          Online quote delivery isn’t connected on this deployment yet. You can still complete the
+          form to validate your details, but submission will not reach the studio until email
+          delivery is enabled.
+        </p>
+      )}
+
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="corp-name" className="label-field">
@@ -120,6 +211,23 @@ export default function CorporateForm() {
           {errors.phone && <p className="mt-1 text-xs text-red-700">{errors.phone}</p>}
         </div>
         <div>
+          <label htmlFor="corp-type" className="label-field">
+            Gift program
+          </label>
+          <select
+            id="corp-type"
+            className="input-field"
+            value={fields.giftType}
+            onChange={(e) => set("giftType", e.target.value)}
+          >
+            {giftTypes.map((g) => (
+              <option key={g.value} value={g.value}>
+                {g.label}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div>
           <label htmlFor="corp-count" className="label-field">
             Number of gifts
           </label>
@@ -144,11 +252,11 @@ export default function CorporateForm() {
             className="input-field"
             value={fields.budget}
             onChange={(e) => set("budget", e.target.value)}
-            placeholder="e.g. $120–180 per gift"
+            placeholder="e.g. $85–155 per gift"
           />
           {errors.budget && <p className="mt-1 text-xs text-red-700">{errors.budget}</p>}
         </div>
-        <div className="sm:col-span-2">
+        <div>
           <label htmlFor="corp-date" className="label-field">
             Event / needed-by date
           </label>
@@ -164,6 +272,18 @@ export default function CorporateForm() {
           )}
         </div>
         <div className="sm:col-span-2">
+          <label htmlFor="corp-branding" className="label-field">
+            Branding / logo needs (optional)
+          </label>
+          <input
+            id="corp-branding"
+            className="input-field"
+            value={fields.branding}
+            onChange={(e) => set("branding", e.target.value)}
+            placeholder="Logo on card, ribbon colour match, bulk packaging…"
+          />
+        </div>
+        <div className="sm:col-span-2">
           <label htmlFor="corp-details" className="label-field">
             Details
           </label>
@@ -173,23 +293,33 @@ export default function CorporateForm() {
             className="input-field resize-y"
             value={fields.details}
             onChange={(e) => set("details", e.target.value)}
-            placeholder="Occasion, branding needs, dietary notes, delivery locations…"
+            placeholder="Occasion, dietary notes, delivery locations, colour themes…"
           />
           {errors.details && <p className="mt-1 text-xs text-red-700">{errors.details}</p>}
         </div>
       </div>
 
-      <button type="submit" className="btn-gold w-full sm:w-auto">
-        Request a Corporate Quote
+      <button
+        type="submit"
+        className="btn-gold w-full sm:w-auto"
+        disabled={status === "sending"}
+      >
+        {status === "sending" ? "Sending…" : "Request a Corporate Quote"}
       </button>
 
-      {sent && (
-        <p className="text-sm text-deep-espresso/75" role="status">
-          Thank you — your inquiry looks complete. Email delivery to our concierge team requires
-          a backend or form service before launch. Please also reach us at{" "}
-          <span className="text-antique-rose">hello@velora.example</span>.
-        </p>
-      )}
+      <div id="corp-form-status">
+        {status === "sent" && (
+          <p className="text-sm text-deep-espresso/75" role="status">
+            Thank you — your corporate inquiry was delivered to the VELORA studio. We’ll reply by
+            email.
+          </p>
+        )}
+        {status === "failed" && serverError && (
+          <p className="text-sm text-red-800" role="alert">
+            {serverError}
+          </p>
+        )}
+      </div>
     </form>
   );
 }

@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "About",
+  title: "Our Story",
   description:
     "VELORA — The Art of Luxury Gifting. Thoughtfully curated candy arrangements and personalized gifts composed in Ontario, Canada.",
 };
@@ -13,19 +13,19 @@ export default function OurStoryPage() {
     <>
       <section className="container-page grid items-center gap-10 py-16 lg:grid-cols-2 lg:gap-16 lg:py-24">
         <div className="animate-fade-up">
-          <p className="text-[11px] uppercase tracking-[0.2em] text-antique-rose">About</p>
+          <p className="text-[11px] uppercase tracking-[0.2em] text-antique-rose">Our Story</p>
           <h1 className="section-heading mt-3">The Art of Luxury Gifting.</h1>
           <p className="mt-6 text-lg leading-relaxed text-deep-espresso/75">
             VELORA believes that giving should feel beautiful — considered, personal, and
-            unforgettable. We compose candy arrangements, chocolate presentations, and custom gift
-            boxes that honour life’s occasions with soft blush tones, champagne accents, and
-            messages that sound like you.
+            unforgettable. We compose candy arrangements that honour life’s occasions with soft
+            blush tones, champagne accents, and messages that sound like you — never fruit baskets
+            or generic fillers.
           </p>
           <p className="mt-4 text-base leading-relaxed text-deep-espresso/65">
             Based in Ontario, Canada, our studio is guided by quiet luxury: wrapped sweets under
             cellophane, ribbons that catch the light, and personalization that turns a beautiful
-            gift into theirs. From petite thank-yous to grand showpieces and corporate programs,
-            every composition is designed to make the moment linger.
+            gift into theirs. From The Blush Edit to The VELORA Grand and corporate programs, every
+            composition is designed to make the moment linger.
           </p>
           <div className="gold-rule mt-8" />
           <p className="mt-6 font-display text-2xl italic text-deep-espresso/80">

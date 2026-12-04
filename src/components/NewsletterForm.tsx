@@ -5,17 +5,43 @@ import { FormEvent, useState } from "react";
 export default function NewsletterForm() {
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
-  const [status, setStatus] = useState<"idle" | "ok">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "ok" | "failed">("idle");
+  const [serverError, setServerError] = useState("");
 
-  function onSubmit(e: FormEvent) {
+  async function onSubmit(e: FormEvent) {
     e.preventDefault();
     setError("");
+    setServerError("");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       setError("Please enter a valid email address.");
       return;
     }
-    setStatus("ok");
-    setEmail("");
+
+    setStatus("sending");
+    try {
+      const res = await fetch("/api/inquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: "newsletter",
+          fields: { email: email.trim() },
+        }),
+      });
+      const data = (await res.json()) as { ok?: boolean; error?: string };
+      if (!res.ok || !data.ok) {
+        setStatus("failed");
+        setServerError(
+          data.error ||
+            "Could not save your email — online signup isn’t available on this deployment yet."
+        );
+        return;
+      }
+      setStatus("ok");
+      setEmail("");
+    } catch {
+      setStatus("failed");
+      setServerError("Network error — signup was not sent.");
+    }
   }
 
   return (
@@ -38,16 +64,19 @@ export default function NewsletterForm() {
         />
         <button
           type="submit"
-          className="shrink-0 rounded-sm bg-champagne-gold px-4 py-2.5 text-[11px] font-medium uppercase tracking-[0.16em] text-deep-espresso transition hover:bg-[#d4b38c]"
+          disabled={status === "sending"}
+          className="shrink-0 rounded-sm bg-champagne-gold px-4 py-2.5 text-[11px] font-medium uppercase tracking-[0.16em] text-deep-espresso transition hover:bg-[#d4b38c] disabled:opacity-60"
         >
-          Join
+          {status === "sending" ? "…" : "Join"}
         </button>
       </div>
       {error && <p className="text-xs text-[#f0c4c4]">{error}</p>}
       {status === "ok" && (
-        <p className="text-xs text-champagne-gold">
-          Thank you — we&apos;ve noted your interest. Newsletter delivery requires a mailing
-          provider before launch.
+        <p className="text-xs text-champagne-gold">Thank you — you’re on the list.</p>
+      )}
+      {status === "failed" && serverError && (
+        <p className="text-xs text-[#f0c4c4]" role="alert">
+          {serverError}
         </p>
       )}
     </form>

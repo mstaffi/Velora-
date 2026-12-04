@@ -1,5 +1,12 @@
 import type { ColourThemeId } from "@/data/collections";
 
+export type ProductUpgrade = {
+  id: string;
+  name: string;
+  price: number;
+  description?: string;
+};
+
 export type Product = {
   id: string;
   slug: string;
@@ -7,378 +14,209 @@ export type Product = {
   price: number;
   collection: string;
   colourTheme: ColourThemeId;
+  colourOptions: ColourThemeId[];
   shortDescription: string;
   description: string;
   includes: string[];
   customizationAvailable: boolean;
   customizationOptions: string[];
+  upgrades: ProductUpgrade[];
+  occasions: string[];
   images: string[];
   featured?: boolean;
+  bestSeller?: boolean;
 };
 
 const img = (id: string, w = 1200) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`;
 
+/** Shared PDP upgrades — prices shown on product pages */
+export const defaultUpgrades: ProductUpgrade[] = [
+  { id: "teddy", name: "Plush Teddy Accent", price: 18, description: "Soft companion tucked into the arrangement" },
+  { id: "artificial-flowers", name: "Artificial Flower Accents", price: 22, description: "Lasting floral stems in matching tones" },
+  { id: "plaque", name: "Keepsake Name Plaque", price: 16, description: "Engraved-style plaque with recipient name" },
+  { id: "premium-ribbon", name: "Premium Ribbon Cascade", price: 12, description: "Layered champagne & antique-rose satin" },
+  { id: "extra-chocolates", name: "Extra Chocolates", price: 24, description: "Additional bars and truffle accents" },
+  { id: "custom-message", name: "Custom Message Card Upgrade", price: 8, description: "Hand-finished keepsake card with your wording" },
+];
+
 export const products: Product[] = [
   {
-    id: "vel-p01",
-    slug: "petite-blush-candy-cluster",
-    name: "Petite Blush Candy Cluster",
-    price: 39,
-    collection: "petite-candy-arrangements",
+    id: "vel-blush",
+    slug: "the-blush-edit",
+    name: "The Blush Edit",
+    price: 85,
+    collection: "signature-edits",
     colourTheme: "pink",
-    shortDescription: "Soft pink wraps, ribbon curls, and a keepsake message card.",
+    colourOptions: ["pink", "custom"],
+    shortDescription: "A soft pink candy arrangement with champagne ribbon and keepsake card.",
     description:
-      "A petite candy arrangement in dusty blush tones — wrapped sweets, cellophane sheen, and a champagne ribbon. Designed for birthdays, thank-yous, and just-because moments.",
+      "The Blush Edit is VELORA’s pink-forward candy arrangement — wrapped sweets, soft tissue, cellophane sheen, and champagne ribbon composed for birthdays, thank-yous, and romantic occasions. Feminine without being childish; refined enough for a lasting first impression.",
     includes: [
-      "Assorted wrapped candies",
-      "Dusty blush tissue & cellophane",
+      "Curated pink-themed wrapped candies",
+      "Chocolate accents",
+      "Dusty blush tissue & clear cellophane",
       "Champagne satin ribbon",
-      "Message card",
-    ],
-    customizationAvailable: true,
-    customizationOptions: ["Personal message", "Ribbon colour", "Colour theme tweak"],
-    images: [img("photo-1549465220-1a8b9238cd48"), img("photo-1513885535751-8b9238bd345a")],
-    featured: true,
-  },
-  {
-    id: "vel-p02",
-    slug: "petite-sky-sweet-stack",
-    name: "Petite Sky Sweet Stack",
-    price: 39,
-    collection: "petite-candy-arrangements",
-    colourTheme: "blue",
-    shortDescription: "Cool blue accents with wrapped candies and a tidy bow.",
-    description:
-      "A compact blue-themed candy stack with cellophane wrapping and a crisp bow — ideal for new babies, congratulations, and calm celebrations.",
-    includes: [
-      "Wrapped candies & mini chocolates",
-      "Sky-blue tissue layers",
-      "Clear cellophane wrap",
-      "Message card",
-    ],
-    customizationAvailable: true,
-    customizationOptions: ["Personal message", "Recipient name on card"],
-    images: [img("photo-1607344645866-009c320b63e0"), img("photo-1582058091505-f87a2e55a40f")],
-  },
-  {
-    id: "vel-c01",
-    slug: "classic-rose-candy-arrangement",
-    name: "Classic Rose Candy Arrangement",
-    price: 65,
-    collection: "classic-candy-arrangements",
-    colourTheme: "pink",
-    shortDescription: "Fan-wrapped sweets with antique rose ribbon and chocolate accents.",
-    description:
-      "Our classic candy arrangement: fan wrapping, mixed wrapped candies, chocolate accents, and an antique rose ribbon finished with a handwritten-style card.",
-    includes: [
-      "Fan-wrapped candy selection",
-      "Chocolate bar accents",
-      "Antique rose ribbon",
-      "Cellophane presentation",
       "Keepsake message card",
     ],
     customizationAvailable: true,
-    customizationOptions: ["Personal message", "Ribbon colour", "Colour theme"],
-    images: [img("photo-1513885535751-8b9238bd345a"), img("photo-1607083206869-4c7672e72a8a")],
+    customizationOptions: [
+      "Colour theme (pink or custom blush tones)",
+      "Personalization / recipient name",
+      "Gift message",
+      "Optional upgrades",
+    ],
+    upgrades: defaultUpgrades,
+    occasions: ["birthday", "thank-you", "romance", "just-because"],
+    images: [
+      img("photo-1513885535751-8b9238bd345a", 1400),
+      img("photo-1558326567-98ae2405596b", 1200),
+      img("photo-1549465220-1a8b9238cd48", 1200),
+    ],
     featured: true,
+    bestSeller: true,
   },
   {
-    id: "vel-c02",
-    slug: "classic-rainbow-celebration",
-    name: "Classic Rainbow Celebration",
-    price: 65,
-    collection: "classic-candy-arrangements",
-    colourTheme: "rainbow",
-    shortDescription: "Vibrant multi-colour candies in clear cellophane with gold ribbon.",
+    id: "vel-blue",
+    slug: "the-blue-edit",
+    name: "The Blue Edit",
+    price: 85,
+    collection: "signature-edits",
+    colourTheme: "blue",
+    colourOptions: ["blue", "custom"],
+    shortDescription: "Cool blue candy arrangement with crisp bows and chocolate accents.",
     description:
-      "A joyful classic arrangement of colourful wrapped candies under crystal-clear cellophane, finished with champagne gold ribbon for birthdays and celebrations.",
+      "The Blue Edit brings calm, celebratory blues to a composed candy arrangement — wrapped sweets, sky tissue layers, clear wrap, and a tidy satin bow. Ideal for new babies, congratulations, and anyone who prefers cool tones over blush.",
     includes: [
-      "Multi-colour wrapped candies",
-      "Clear cellophane wrap",
+      "Blue-themed wrapped candies & mini chocolates",
+      "Sky-blue tissue layers",
+      "Clear cellophane presentation",
+      "Satin ribbon bow",
+      "Message card",
+    ],
+    customizationAvailable: true,
+    customizationOptions: [
+      "Colour theme (blue or custom cool tones)",
+      "Personalization / recipient name",
+      "Gift message",
+      "Optional upgrades",
+    ],
+    upgrades: defaultUpgrades,
+    occasions: ["congratulations", "new-baby", "thank-you", "corporate"],
+    images: [
+      img("photo-1571115177098-24ec42ed204d", 1400),
+      img("photo-1603532648955-039310d9ed75", 1200),
+      img("photo-1499636136210-6f4ee915583e", 1200),
+    ],
+    featured: true,
+    bestSeller: true,
+  },
+  {
+    id: "vel-colour-pop",
+    slug: "the-colour-pop",
+    name: "The Colour Pop",
+    price: 95,
+    collection: "signature-edits",
+    colourTheme: "rainbow",
+    colourOptions: ["rainbow", "pink", "blue", "custom"],
+    shortDescription: "A vibrant multicolour candy composition for joyful celebrations.",
+    description:
+      "The Colour Pop is a multicolour candy arrangement designed to make the room pause — bright wrapped sweets under crystal-clear cellophane, champagne gold ribbon, and celebratory volume. Birthday magic and milestone energy without fruit baskets or generic fillers.",
+    includes: [
+      "Multicolour wrapped candy assortment",
+      "Chocolate bar accents",
+      "Rainbow tissue layers",
       "Champagne gold ribbon",
       "Celebration message card",
     ],
     customizationAvailable: true,
-    customizationOptions: ["Personal message", "Occasion note"],
-    images: [img("photo-1582058091505-f87a2e55a40f"), img("photo-1550617931-e17a7b70dce2")],
-    featured: true,
-  },
-  {
-    id: "vel-s01",
-    slug: "signature-champagne-candy-tower",
-    name: "Signature Champagne Candy Tower",
-    price: 95,
-    collection: "signature-candy-arrangements",
-    colourTheme: "custom",
-    shortDescription: "Layered sweets, chocolate bars, and champagne ribbon in a signature height.",
-    description:
-      "A signature-height candy tower with layered wrapped sweets, full-size chocolate bars, fan wrapping, and champagne satin — composed for unforgettable occasions.",
-    includes: [
-      "Layered wrapped candy assortment",
-      "Full-size chocolate bars",
-      "Fan wrapping & tissue",
-      "Champagne satin ribbon",
-      "Premium message card",
+    customizationOptions: [
+      "Colour emphasis (full rainbow or focused palette)",
+      "Personalization / recipient name",
+      "Gift message",
+      "Optional upgrades",
     ],
-    customizationAvailable: true,
-    customizationOptions: ["Personal message", "Name on card", "Ribbon colour", "Colour theme"],
-    images: [img("photo-1513201099705-a9746e1e201f"), img("photo-1549465220-1a8b9238cd48")],
+    upgrades: defaultUpgrades,
+    occasions: ["birthday", "celebration", "congratulations", "just-because"],
+    images: [
+      img("photo-1550617931-e17a7b70dce2", 1400),
+      img("photo-1582058091505-f87a2e55a40f", 1200),
+      img("photo-1481391319762-47dff72954d9", 1200),
+    ],
     featured: true,
+    bestSeller: true,
   },
   {
-    id: "vel-s02",
-    slug: "signature-cocoa-ribbon-arrangement",
-    name: "Signature Cocoa Ribbon Arrangement",
-    price: 95,
-    collection: "signature-candy-arrangements",
+    id: "vel-chocolate",
+    slug: "the-chocolate-edit",
+    name: "The Chocolate Edit",
+    price: 110,
+    collection: "signature-edits",
     colourTheme: "chocolate",
-    shortDescription: "Espresso-toned packaging with rich chocolates and gold seal.",
+    colourOptions: ["chocolate", "custom"],
+    shortDescription: "Chocolate, espresso, and champagne — a cocoa-forward luxury arrangement.",
     description:
-      "Deep espresso and cocoa tones frame chocolate bars, truffles, and wrapped sweets — sealed with champagne gold for a refined chocolate-forward signature gift.",
+      "The Chocolate Edit is cocoa-forward luxury: chocolate bars, truffles, and wrapped sweets framed in espresso and ivory tones with champagne gold ribbon. Sophisticated, expensive, and built for chocolate lovers who expect more than a basic box.",
     includes: [
-      "Chocolate bars & truffle selection",
-      "Wrapped candy accents",
-      "Espresso tissue & cellophane",
-      "Champagne gold seal & ribbon",
-      "Message card",
-    ],
-    customizationAvailable: true,
-    customizationOptions: ["Personal message", "Dietary note"],
-    images: [img("photo-1606313564200-e75d5e30476c"), img("photo-1481391319762-47dff72954d9")],
-  },
-  {
-    id: "vel-g01",
-    slug: "grand-velvet-candy-showcase",
-    name: "Grand Velvet Candy Showcase",
-    price: 135,
-    collection: "grand-candy-arrangements",
-    colourTheme: "pink",
-    shortDescription: "An abundant blush showcase of candies, chocolates, and ribbon cascades.",
-    description:
-      "Our grand personal arrangement: abundant wrapped candies, chocolate bars, cellophane volume, and cascading dusty blush ribbons — a true showpiece gift.",
-    includes: [
-      "Abundant candy & chocolate selection",
-      "Layered cellophane & tissue",
-      "Cascading blush ribbons",
-      "Premium keepsake card",
-      "Gift presentation stand accents",
-    ],
-    customizationAvailable: true,
-    customizationOptions: ["Personal message", "Name on card", "Ribbon colour", "Colour theme"],
-    images: [img("photo-1513201099705-a9746e1e201f"), img("photo-1606983340126-99ab4feaa64a")],
-    featured: true,
-  },
-  {
-    id: "vel-g02",
-    slug: "grand-rainbow-extravaganza",
-    name: "Grand Rainbow Extravaganza",
-    price: 135,
-    collection: "grand-candy-arrangements",
-    colourTheme: "rainbow",
-    shortDescription: "A grand multi-colour candy composition for statement celebrations.",
-    description:
-      "Vibrant candies and chocolates arranged in a grand silhouette with multi-colour tissue, clear wrap, and gold ribbon — designed to make the room pause.",
-    includes: [
-      "Grand candy & chocolate assortment",
-      "Rainbow tissue layers",
-      "Clear cellophane wrap",
-      "Champagne gold ribbon",
-      "Celebration card",
-    ],
-    customizationAvailable: true,
-    customizationOptions: ["Personal message", "Occasion seal"],
-    images: [img("photo-1550617931-e17a7b70dce2"), img("photo-1582058091505-f87a2e55a40f")],
-  },
-  {
-    id: "vel-b01",
-    slug: "blush-candy-bouquet",
-    name: "Blush Candy Bouquet",
-    price: 72,
-    collection: "personalized-candy-bouquets",
-    colourTheme: "pink",
-    shortDescription: "Bouquet-style wrapped sweets with blush tissue and a name card.",
-    description:
-      "A personalized candy bouquet arranged like florals — wrapped candies, blush tissue petals, cellophane, and a name-ready message card.",
-    includes: [
-      "Bouquet-style candy stems",
-      "Blush tissue wrapping",
-      "Clear cellophane",
-      "Personalized name card",
-      "Satin ribbon bow",
-    ],
-    customizationAvailable: true,
-    customizationOptions: ["Recipient name", "Personal message", "Ribbon colour"],
-    images: [img("photo-1558326567-98ae2405596b"), img("photo-1549465220-1a8b9238cd48")],
-    featured: true,
-  },
-  {
-    id: "vel-b02",
-    slug: "azure-candy-bouquet",
-    name: "Azure Candy Bouquet",
-    price: 72,
-    collection: "personalized-candy-bouquets",
-    colourTheme: "blue",
-    shortDescription: "Cool blue candy bouquet with chocolate stems and satin bow.",
-    description:
-      "An azure-themed candy bouquet with chocolate accents, blue tissue, and a satin bow — lovely for congratulations and new beginnings.",
-    includes: [
-      "Candy & chocolate bouquet stems",
-      "Blue tissue layers",
-      "Cellophane wrap",
-      "Message / name card",
-    ],
-    customizationAvailable: true,
-    customizationOptions: ["Recipient name", "Personal message"],
-    images: [img("photo-1603532648955-039310d9ed75"), img("photo-1607344645866-009c320b63e0")],
-  },
-  {
-    id: "vel-b03",
-    slug: "rainbow-candy-bouquet",
-    name: "Rainbow Candy Bouquet",
-    price: 78,
-    collection: "personalized-candy-bouquets",
-    colourTheme: "rainbow",
-    shortDescription: "Bright multi-colour candy bouquet with celebratory ribbon curls.",
-    description:
-      "A cheerful personalized bouquet of colourful wrapped candies, ribbon curls, and a celebratory card — birthday magic without flowers.",
-    includes: [
-      "Assorted colourful candies",
-      "Rainbow tissue",
-      "Cellophane & ribbon curls",
-      "Personalized card",
-    ],
-    customizationAvailable: true,
-    customizationOptions: ["Recipient name", "Personal message", "Colour emphasis"],
-    images: [img("photo-1595433707802-6b2626ef1c91"), img("photo-1582058091505-f87a2e55a40f")],
-  },
-  {
-    id: "vel-ch01",
-    slug: "truffle-chocolate-gift-arrangement",
-    name: "Truffle Chocolate Gift Arrangement",
-    price: 88,
-    collection: "chocolate-gift-arrangements",
-    colourTheme: "chocolate",
-    shortDescription: "Truffles, chocolate bars, and cocoa packaging with gold ribbon.",
-    description:
-      "A chocolate-forward arrangement of truffles and bars, wrapped in espresso-and-ivory tones with champagne gold ribbon and a tasting note card.",
-    includes: [
-      "Assorted truffles",
-      "Chocolate bars",
-      "Espresso & ivory wrapping",
-      "Champagne gold ribbon",
+      "Chocolate bars & Belgian-style truffle accents",
+      "Wrapped candy highlights",
+      "Espresso & ivory tissue with cellophane",
+      "Champagne gold ribbon & seal",
       "Tasting / message card",
     ],
     customizationAvailable: true,
-    customizationOptions: ["Personal message", "Dietary note"],
-    images: [img("photo-1481391319762-47dff72954d9"), img("photo-1606313564200-e75d5e30476c")],
+    customizationOptions: [
+      "Espresso–champagne or deeper cocoa palette",
+      "Personalization / recipient name",
+      "Gift message",
+      "Dietary note",
+      "Optional upgrades",
+    ],
+    upgrades: defaultUpgrades,
+    occasions: ["thank-you", "romance", "corporate", "celebration"],
+    images: [
+      img("photo-1606313564200-e75d5e30476c", 1400),
+      img("photo-1511381939415-e44015466834", 1200),
+      img("photo-1563805042-7684c019e1cb", 1200),
+    ],
     featured: true,
+    bestSeller: true,
   },
   {
-    id: "vel-ch02",
-    slug: "cocoa-bar-celebration",
-    name: "Cocoa Bar Celebration",
-    price: 82,
-    collection: "chocolate-gift-arrangements",
-    colourTheme: "chocolate",
-    shortDescription: "Stacked chocolate bars with cellophane sheen and antique rose accents.",
-    description:
-      "A celebration of chocolate bars arranged with cellophane, antique rose accents, and a keepsake card — for cocoa lovers who prefer substance over flowers.",
-    includes: [
-      "Assorted chocolate bars",
-      "Cellophane presentation",
-      "Antique rose ribbon",
-      "Message card",
-    ],
-    customizationAvailable: true,
-    customizationOptions: ["Personal message", "Ribbon colour"],
-    images: [img("photo-1511381939415-e44015466834"), img("photo-1563805042-7684c019e1cb")],
-  },
-  {
-    id: "vel-bx01",
-    slug: "personalized-ivory-gift-box",
-    name: "Personalized Ivory Gift Box",
-    price: 95,
-    collection: "custom-gift-boxes",
-    colourTheme: "custom",
-    shortDescription: "Warm ivory box with curated candies, chocolates, and name-ready lid card.",
-    description:
-      "A custom gift box in warm ivory: curated candies and chocolates, champagne ribbon, and space for a name or logo-ready card insert.",
-    includes: [
-      "Warm ivory gift box",
-      "Curated candy & chocolate selection",
-      "Champagne satin ribbon",
-      "Name / logo-ready card",
-      "Tissue & seal",
-    ],
-    customizationAvailable: true,
-    customizationOptions: ["Name on card", "Logo-ready insert", "Personal message", "Ribbon colour"],
-    images: [img("photo-1607083206869-4c7672e72a8a"), img("photo-1549465220-1a8b9238cd48")],
-    featured: true,
-  },
-  {
-    id: "vel-bx02",
-    slug: "espresso-custom-treat-box",
-    name: "Espresso Custom Treat Box",
-    price: 105,
-    collection: "custom-gift-boxes",
-    colourTheme: "chocolate",
-    shortDescription: "Deep espresso box with chocolate-forward treats and gold seal.",
-    description:
-      "A custom espresso-toned treat box filled with chocolates and wrapped sweets, finished with a gold seal and personalization-ready card.",
-    includes: [
-      "Deep espresso gift box",
-      "Chocolate & candy assortment",
-      "Gold seal",
-      "Personalization card",
-      "Satin ribbon",
-    ],
-    customizationAvailable: true,
-    customizationOptions: ["Name on card", "Logo-ready insert", "Personal message"],
-    images: [img("photo-1607920591413-4ec007e70023"), img("photo-1481391319762-47dff72954d9")],
-  },
-  {
-    id: "vel-h01",
-    slug: "luxury-blush-gift-hamper",
-    name: "Luxury Blush Gift Hamper",
-    price: 165,
-    collection: "luxury-gift-hampers",
+    id: "vel-grand",
+    slug: "the-velora-grand",
+    name: "The VELORA Grand",
+    price: 155,
+    collection: "signature-edits",
     colourTheme: "pink",
-    shortDescription: "An abundant blush hamper of candies, chocolates, and finishing details.",
+    colourOptions: ["pink", "blue", "rainbow", "chocolate", "custom"],
+    shortDescription: "Our large statement candy arrangement — abundant, sculptural, unforgettable.",
     description:
-      "A luxury gift hamper in dusty blush tones: abundant candies, chocolate bars, ribbon flourishes, and a keepsake card — for VIP personal moments.",
+      "The VELORA Grand is the house showpiece: abundant wrapped candies, chocolate bars, layered cellophane volume, and cascading ribbons. A large statement arrangement for milestones that deserve an entrance — personal VIP moments and executive gifting alike.",
     includes: [
-      "Presentation hamper base",
       "Abundant candy & chocolate selection",
-      "Blush tissue & cellophane",
-      "Champagne & antique rose ribbons",
+      "Layered cellophane & tissue architecture",
+      "Cascading champagne & antique-rose ribbons",
       "Premium keepsake card",
+      "Presentation stand accents",
     ],
     customizationAvailable: true,
-    customizationOptions: ["Personal message", "Name on card", "Dietary note"],
-    images: [img("photo-1513201099705-a9746e1e201f"), img("photo-1607478900766-efe13248b125")],
+    customizationOptions: [
+      "Full colour theme selection",
+      "Personalization / recipient name",
+      "Gift message",
+      "Logo-ready card for corporate",
+      "Optional upgrades",
+    ],
+    upgrades: defaultUpgrades,
+    occasions: ["milestone", "celebration", "corporate", "romance"],
+    images: [
+      img("photo-1607083206869-4c7672e72a8a", 1400),
+      img("photo-1513201099705-a9746e1e201f", 1200),
+      img("photo-1606983340126-99ab4feaa64a", 1200),
+    ],
     featured: true,
-  },
-  {
-    id: "vel-h02",
-    slug: "executive-cocoa-hamper",
-    name: "Executive Cocoa Hamper",
-    price: 185,
-    collection: "luxury-gift-hampers",
-    colourTheme: "chocolate",
-    shortDescription: "Executive-scale chocolate and candy hamper with espresso presentation.",
-    description:
-      "An executive cocoa hamper of premium chocolates and curated sweets in espresso-and-ivory presentation — suited to personal VIP gifting or a corporate sample reference.",
-    includes: [
-      "Executive hamper presentation",
-      "Premium chocolate selection",
-      "Curated wrapped sweets",
-      "Espresso ribbon & gold seal",
-      "Keepsake card",
-    ],
-    customizationAvailable: true,
-    customizationOptions: ["Personal message", "Logo-ready card", "Dietary note"],
-    images: [img("photo-1621955964441-c173e01c135b"), img("photo-1606313564200-e75d5e30476c")],
+    bestSeller: true,
   },
 ];
 
@@ -392,4 +230,12 @@ export function getProductsByCollection(collectionSlug: string): Product[] {
 
 export function getFeaturedProducts(): Product[] {
   return products.filter((p) => p.featured);
+}
+
+export function getBestSellers(): Product[] {
+  return products.filter((p) => p.bestSeller);
+}
+
+export function getProductsByOccasion(occasion: string): Product[] {
+  return products.filter((p) => p.occasions.includes(occasion));
 }

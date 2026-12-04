@@ -2,13 +2,13 @@ import Link from "next/link";
 import NewsletterForm from "@/components/NewsletterForm";
 
 const shopLinks = [
-  { href: "/shop", label: "Shop Personal" },
-  { href: "/corporate", label: "Corporate" },
+  { href: "/shop", label: "Shop Personal Gifts" },
+  { href: "/corporate", label: "Corporate Gifting" },
   { href: "/build-your-own", label: "Build Your Own" },
 ];
 
 const companyLinks = [
-  { href: "/our-story", label: "About" },
+  { href: "/our-story", label: "Our Story" },
   { href: "/contact", label: "Contact" },
   { href: "/faqs", label: "FAQs" },
   { href: "/shipping", label: "Shipping" },
@@ -32,14 +32,9 @@ export default function Footer() {
             Thoughtfully curated candy arrangements and personalized gifts, composed in Ontario,
             Canada.
           </p>
-          <a
-            href="https://instagram.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex text-[11px] uppercase tracking-[0.18em] text-champagne-gold transition hover:text-warm-ivory"
-          >
-            Instagram
-          </a>
+          <p className="text-[11px] uppercase tracking-[0.18em] text-champagne-gold/80">
+            Follow @velora
+          </p>
         </div>
 
         <div>

@@ -30,9 +30,7 @@ export default function TermsPage() {
         </p>
         <p>
           Questions:{" "}
-          <a href="mailto:hello@velora.example" className="text-antique-rose hover:underline">
-            hello@velora.example
-          </a>
+          the studio via the Contact form (delivered when inquiry secrets are configured)
           .
         </p>
       </div>

@@ -3,15 +3,17 @@
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import ProductCard from "@/components/ProductCard";
-import { collections, colourThemes } from "@/data/collections";
+import { collections, colourThemes, occasions } from "@/data/collections";
 import { products } from "@/data/products";
 
 export default function ShopClient() {
   const searchParams = useSearchParams();
   const collectionParam = searchParams.get("collection") ?? "all";
   const themeParam = searchParams.get("theme") ?? "all";
+  const occasionParam = searchParams.get("occasion") ?? "all";
   const [collection, setCollection] = useState(collectionParam);
   const [theme, setTheme] = useState(themeParam);
+  const [occasion, setOccasion] = useState(occasionParam);
   const [query, setQuery] = useState("");
   const [customOnly, setCustomOnly] = useState(false);
 
@@ -23,11 +25,16 @@ export default function ShopClient() {
     setTheme(themeParam);
   }, [themeParam]);
 
+  useEffect(() => {
+    setOccasion(occasionParam);
+  }, [occasionParam]);
+
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return products.filter((p) => {
       if (collection !== "all" && p.collection !== collection) return false;
       if (theme !== "all" && p.colourTheme !== theme) return false;
+      if (occasion !== "all" && !p.occasions.includes(occasion)) return false;
       if (customOnly && !p.customizationAvailable) return false;
       if (!q) return true;
       return (
@@ -36,19 +43,23 @@ export default function ShopClient() {
         p.description.toLowerCase().includes(q)
       );
     });
-  }, [collection, theme, query, customOnly]);
+  }, [collection, theme, occasion, query, customOnly]);
+
+  const shopOccasions = occasions.filter((o) => o.id !== "corporate");
+  const shopThemes = colourThemes.filter((t) =>
+    products.some((p) => p.colourTheme === t.id)
+  );
 
   return (
     <div className="container-page py-14 sm:py-20">
       <div className="max-w-2xl">
         <p className="text-[11px] uppercase tracking-[0.2em] text-antique-rose">
-          Shop personal
+          Shop Personal Gifts
         </p>
-        <h1 className="section-heading mt-2">Candy Arrangements & Gifts</h1>
+        <h1 className="section-heading mt-2">Signature Candy Arrangements</h1>
         <p className="section-sub">
-          Petite, Classic, Signature, and Grand candy arrangements — plus bouquets, chocolate
-          gifts, and custom boxes. Colour themes: Pink, Blue, Rainbow, Chocolate, Custom. All
-          prices in CAD.
+          Five house edits — The Blush Edit, The Blue Edit, The Colour Pop, The Chocolate Edit, and
+          The VELORA Grand. Personalization, colour options, and upgrades with clear CAD pricing.
         </p>
       </div>
 
@@ -63,27 +74,9 @@ export default function ShopClient() {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search gifts…"
+              placeholder="Search arrangements…"
               className="input-field"
             />
-          </div>
-          <div>
-            <label htmlFor="shop-collection" className="label-field">
-              Category
-            </label>
-            <select
-              id="shop-collection"
-              value={collection}
-              onChange={(e) => setCollection(e.target.value)}
-              className="input-field"
-            >
-              <option value="all">All categories</option>
-              {collections.map((c) => (
-                <option key={c.slug} value={c.slug}>
-                  {c.name}
-                </option>
-              ))}
-            </select>
           </div>
           <div>
             <label htmlFor="shop-theme" className="label-field">
@@ -96,9 +89,27 @@ export default function ShopClient() {
               className="input-field"
             >
               <option value="all">All themes</option>
-              {colourThemes.map((t) => (
+              {shopThemes.map((t) => (
                 <option key={t.id} value={t.id}>
                   {t.name}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label htmlFor="shop-occasion" className="label-field">
+              Occasion
+            </label>
+            <select
+              id="shop-occasion"
+              value={occasion}
+              onChange={(e) => setOccasion(e.target.value)}
+              className="input-field"
+            >
+              <option value="all">All occasions</option>
+              {shopOccasions.map((o) => (
+                <option key={o.id} value={o.id}>
+                  {o.name}
                 </option>
               ))}
             </select>
@@ -138,7 +149,7 @@ export default function ShopClient() {
                 : "bg-white/50 text-deep-espresso/70 hover:bg-rose-beige"
             }`}
           >
-            {c.name.replace(" Candy Arrangements", "").replace(" Gift Arrangements", "")}
+            {c.name}
           </button>
         ))}
       </div>
@@ -158,7 +169,7 @@ export default function ShopClient() {
         >
           All
         </button>
-        {colourThemes.map((t) => (
+        {shopThemes.map((t) => (
           <button
             key={t.id}
             type="button"
@@ -180,15 +191,15 @@ export default function ShopClient() {
       </div>
 
       <p className="mt-8 text-sm text-deep-espresso/55">
-        {filtered.length} gift{filtered.length === 1 ? "" : "s"}
+        {filtered.length} arrangement{filtered.length === 1 ? "" : "s"}
       </p>
 
       {filtered.length === 0 ? (
         <p className="mt-10 text-deep-espresso/70">
-          No gifts match your filters. Try another category, theme, or clear your search.
+          No arrangements match your filters. Try another theme, occasion, or clear your search.
         </p>
       ) : (
-        <div className="mt-8 grid gap-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="mt-8 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((p) => (
             <ProductCard key={p.id} product={p} />
           ))}
