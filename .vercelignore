@@ -1,0 +1,7 @@
+# Local build artifacts — CLI builds fresh for deploy
+.next
+node_modules
+.git
+*.log
+coverage
+.DS_Store
