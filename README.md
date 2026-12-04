@@ -37,3 +37,4 @@ Open [http://127.0.0.1:3000](http://127.0.0.1:3000).
 ## Before launch
 
 Stripe/Shopify Payments, shipping rates, tax, order emails, form backends, auth, and inventory are required — see in-app notices.
+
