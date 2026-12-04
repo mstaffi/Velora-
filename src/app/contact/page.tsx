@@ -54,23 +54,8 @@ export default function ContactPage() {
           <div>
             <h2 className="font-display text-2xl text-deep-espresso">Studio</h2>
             <ul className="mt-4 space-y-2 text-sm text-deep-espresso/70">
-              <li>
-                Email: set <code className="text-xs">INQUIRY_TO_EMAIL</code> on the host — form
-                submissions route there when Resend or Formspree is connected.
-              </li>
-              <li>
-                Instagram:{" "}
-                <a
-                  className="text-antique-rose hover:underline"
-                  href="https://instagram.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  @velora
-                </a>{" "}
-                (placeholder)
-              </li>
-              <li>Based in Ontario, Canada</li>
+              <li>Use the form for studio inquiries (delivered when email is connected).</li>
+              <li>Based in Ontario, Canada · Prices in CAD</li>
             </ul>
           </div>
 

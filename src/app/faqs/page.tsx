@@ -34,7 +34,7 @@ const faqs = [
   },
   {
     q: "How do contact and corporate forms work?",
-    a: "Forms post to /api/inquiry. When RESEND_API_KEY + INQUIRY_TO_EMAIL (or FORMSPREE_ENDPOINT) are set on the host, inquiries reach the studio inbox. If secrets are missing, the form fails honestly — no fake success.",
+    a: "When email delivery is connected on the live site, inquiries reach the studio inbox. If delivery isn’t configured yet, the form will say so and will not claim a successful send.",
   },
 ];
 

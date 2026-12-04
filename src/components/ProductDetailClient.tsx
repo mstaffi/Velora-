@@ -311,8 +311,8 @@ export default function ProductDetailClient({ product }: { product: Product }) {
           </button>
 
           <p className="mt-4 text-xs leading-relaxed text-deep-espresso/50">
-            Delivery scheduling and payment are collected at checkout. Live payment processing
-            requires Stripe or Shopify before launch — checkout will not fake a successful payment.
+            Delivery preferences are collected at checkout. Payment processing goes live once the
+            studio connects a payments provider.
           </p>
         </div>
       </div>

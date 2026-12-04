@@ -489,11 +489,11 @@ export default function BuildYourOwnClient() {
           </div>
         </div>
 
-        <aside className="lg:sticky lg:top-28 lg:self-start">
+        <aside className="order-first lg:sticky lg:top-28 lg:order-none lg:self-start">
           <div className="surface-panel overflow-hidden">
-            <div className="relative aspect-[5/4]">
+            <div className="relative aspect-[5/4] max-h-52 lg:max-h-none">
               <Image
-                src="https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=1200&q=80"
+                src="https://images.unsplash.com/photo-1550617931-e17a7b70dce2?auto=format&fit=crop&w=1200&q=80"
                 alt="Live preview — luxury candy arrangement"
                 fill
                 className="object-cover transition duration-700"
@@ -507,7 +507,7 @@ export default function BuildYourOwnClient() {
                 aria-hidden
               />
             </div>
-            <div className="space-y-3 p-6">
+            <div className="space-y-3 p-5 sm:p-6">
               <p className="text-[11px] uppercase tracking-[0.18em] text-antique-rose">
                 Live preview
               </p>
@@ -531,6 +531,25 @@ export default function BuildYourOwnClient() {
           </div>
         </aside>
       </div>
+
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-deep-espresso/10 bg-warm-ivory/95 px-4 py-3 backdrop-blur-md lg:hidden">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
+          <div>
+            <p className="text-[10px] uppercase tracking-[0.16em] text-antique-rose">Live total</p>
+            <p className="font-display text-2xl text-deep-espresso">{formatCad(price)} CAD</p>
+          </div>
+          {step < steps.length - 1 ? (
+            <button type="button" onClick={next} className="btn-primary !py-3">
+              Continue
+            </button>
+          ) : (
+            <button type="button" onClick={addToCart} className="btn-primary !py-3" disabled={added}>
+              {added ? "Added" : "Add to Cart"}
+            </button>
+          )}
+        </div>
+      </div>
+      <div className="h-20 lg:hidden" aria-hidden />
     </div>
   );
 }

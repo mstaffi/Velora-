@@ -164,7 +164,7 @@ export default function HomePage() {
                 />
                 <div className="absolute inset-x-0 bottom-0 p-6 text-warm-ivory">
                   <p className="text-[11px] uppercase tracking-[0.18em] text-champagne-gold">
-                    From CAD
+                    ${product.price} CAD
                   </p>
                   <h3 className="mt-1 font-display text-3xl">{product.name}</h3>
                   <p className="mt-2 text-sm text-warm-ivory/80">{product.shortDescription}</p>
@@ -339,22 +339,12 @@ export default function HomePage() {
               Arrangement details, ribbon finishes, and seasonal colour stories.
             </p>
           </div>
-          <a
-            href="https://instagram.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-secondary"
-          >
-            @velora
-          </a>
+          <p className="text-[11px] uppercase tracking-[0.18em] text-antique-rose">@velora</p>
         </div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:gap-4">
           {instagramFrames.map((frame) => (
-            <a
+            <div
               key={frame.src}
-              href="https://instagram.com"
-              target="_blank"
-              rel="noopener noreferrer"
               className="group relative aspect-square overflow-hidden rounded-sm bg-rose-beige"
             >
               <Image
@@ -364,7 +354,7 @@ export default function HomePage() {
                 sizes="(max-width: 640px) 50vw, 33vw"
                 className="object-cover transition duration-700 group-hover:scale-[1.06]"
               />
-            </a>
+            </div>
           ))}
         </div>
       </section>

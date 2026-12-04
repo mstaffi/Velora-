@@ -135,9 +135,8 @@ export default function CorporatePage() {
         <div>
           <h2 className="section-heading">Request a Corporate Quote</h2>
           <p className="section-sub">
-            Share quantities, timing, colour themes, and branding needs. When inquiry email is
-            connected (Resend or Formspree), your request reaches the studio inbox. If secrets are
-            missing, the form fails honestly — no fake success.
+            Share quantities, timing, colour themes, and branding needs. When email delivery is
+            connected, your request reaches the studio inbox directly.
           </p>
         </div>
         <CorporateForm />

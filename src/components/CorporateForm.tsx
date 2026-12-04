@@ -122,8 +122,14 @@ export default function CorporateForm() {
         setStatus("failed");
         setServerError(
           data.error ||
-            "Your inquiry could not be delivered. Please try again or email the studio directly."
+            "Your inquiry could not be delivered. Please try again later."
         );
+        window.setTimeout(() => {
+          document.getElementById("corp-form-status")?.scrollIntoView({
+            behavior: "smooth",
+            block: "nearest",
+          });
+        }, 50);
         return;
       }
       setStatus("sent");
@@ -143,10 +149,9 @@ export default function CorporateForm() {
           className="rounded-sm border border-antique-rose/40 bg-rose-beige/50 px-4 py-3 text-sm text-deep-espresso/80"
           role="status"
         >
-          Inquiry email is not connected yet. Submissions will fail until{" "}
-          <code className="text-xs">RESEND_API_KEY</code> +{" "}
-          <code className="text-xs">INQUIRY_TO_EMAIL</code> (or{" "}
-          <code className="text-xs">FORMSPREE_ENDPOINT</code>) are set on the host and redeployed.
+          Online quote delivery isn’t connected on this deployment yet. You can still complete the
+          form to validate your details, but submission will not reach the studio until email
+          delivery is enabled.
         </p>
       )}
 
@@ -302,17 +307,19 @@ export default function CorporateForm() {
         {status === "sending" ? "Sending…" : "Request a Corporate Quote"}
       </button>
 
-      {status === "sent" && (
-        <p className="text-sm text-deep-espresso/75" role="status">
-          Thank you — your corporate inquiry was delivered to the VELORA studio. We’ll reply by
-          email.
-        </p>
-      )}
-      {status === "failed" && serverError && (
-        <p className="text-sm text-red-800" role="alert">
-          {serverError}
-        </p>
-      )}
+      <div id="corp-form-status">
+        {status === "sent" && (
+          <p className="text-sm text-deep-espresso/75" role="status">
+            Thank you — your corporate inquiry was delivered to the VELORA studio. We’ll reply by
+            email.
+          </p>
+        )}
+        {status === "failed" && serverError && (
+          <p className="text-sm text-red-800" role="alert">
+            {serverError}
+          </p>
+        )}
+      </div>
     </form>
   );
 }

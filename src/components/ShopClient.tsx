@@ -46,6 +46,9 @@ export default function ShopClient() {
   }, [collection, theme, occasion, query, customOnly]);
 
   const shopOccasions = occasions.filter((o) => o.id !== "corporate");
+  const shopThemes = colourThemes.filter((t) =>
+    products.some((p) => p.colourTheme === t.id)
+  );
 
   return (
     <div className="container-page py-14 sm:py-20">
@@ -56,8 +59,7 @@ export default function ShopClient() {
         <h1 className="section-heading mt-2">Signature Candy Arrangements</h1>
         <p className="section-sub">
           Five house edits — The Blush Edit, The Blue Edit, The Colour Pop, The Chocolate Edit, and
-          The VELORA Grand. Unique photos, CAD pricing, personalization, and upgrades. Not fruit
-          baskets.
+          The VELORA Grand. Personalization, colour options, and upgrades with clear CAD pricing.
         </p>
       </div>
 
@@ -87,7 +89,7 @@ export default function ShopClient() {
               className="input-field"
             >
               <option value="all">All themes</option>
-              {colourThemes.map((t) => (
+              {shopThemes.map((t) => (
                 <option key={t.id} value={t.id}>
                   {t.name}
                 </option>
@@ -167,7 +169,7 @@ export default function ShopClient() {
         >
           All
         </button>
-        {colourThemes.map((t) => (
+        {shopThemes.map((t) => (
           <button
             key={t.id}
             type="button"

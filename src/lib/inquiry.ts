@@ -54,7 +54,7 @@ async function sendViaResend(payload: InquiryPayload): Promise<InquiryResult> {
       ok: false,
       code: "not_configured",
       error:
-        "Email delivery is not configured. Set RESEND_API_KEY and INQUIRY_TO_EMAIL in your environment.",
+        "Online inquiry delivery isn’t available on this deployment yet. Your message was not sent.",
     };
   }
 
@@ -103,7 +103,7 @@ async function sendViaFormspree(payload: InquiryPayload): Promise<InquiryResult>
       ok: false,
       code: "not_configured",
       error:
-        "Form delivery is not configured. Set FORMSPREE_ENDPOINT or RESEND_API_KEY + INQUIRY_TO_EMAIL.",
+        "Online inquiry delivery isn’t available on this deployment yet. Your message was not sent.",
     };
   }
 
@@ -147,7 +147,7 @@ export async function deliverInquiry(payload: InquiryPayload): Promise<InquiryRe
       ok: false,
       code: "not_configured",
       error:
-        "Inquiry delivery is not connected. Set RESEND_API_KEY and INQUIRY_TO_EMAIL (preferred), or FORMSPREE_ENDPOINT, then redeploy. Your message was not sent.",
+        "Online inquiry delivery isn’t available on this deployment yet. Your message was not sent.",
     };
   }
 

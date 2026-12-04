@@ -90,8 +90,8 @@ export default function ContactForm() {
           className="rounded-sm border border-antique-rose/40 bg-rose-beige/50 px-4 py-3 text-sm text-deep-espresso/80"
           role="status"
         >
-          Contact email is not connected yet. Messages will fail until inquiry secrets are set on
-          the host.
+          Online message delivery isn’t connected on this deployment yet. Submissions will not reach
+          the studio until email delivery is enabled.
         </p>
       )}
       <div>

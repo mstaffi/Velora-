@@ -32,7 +32,7 @@ export default function NewsletterForm() {
         setStatus("failed");
         setServerError(
           data.error ||
-            "Could not save your email — delivery is not connected on this host yet."
+            "Could not save your email — online signup isn’t available on this deployment yet."
         );
         return;
       }
