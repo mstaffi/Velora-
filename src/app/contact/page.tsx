@@ -55,10 +55,8 @@ export default function ContactPage() {
             <h2 className="font-display text-2xl text-deep-espresso">Studio</h2>
             <ul className="mt-4 space-y-2 text-sm text-deep-espresso/70">
               <li>
-                Email:{" "}
-                <a className="text-antique-rose hover:underline" href="mailto:hello@velora.example">
-                  hello@velora.example
-                </a>
+                Email: set <code className="text-xs">INQUIRY_TO_EMAIL</code> on the host — form
+                submissions route there when Resend or Formspree is connected.
               </li>
               <li>
                 Instagram:{" "}

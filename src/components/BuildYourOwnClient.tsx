@@ -3,14 +3,15 @@
 import Image from "next/image";
 import { useMemo, useState } from "react";
 import {
-  accessories,
+  addOns,
   calculateBuildPrice,
   candyChoices,
   chocolateChoices,
   colourThemes,
   findOption,
-  packagingOptions,
+  ribbonColours,
   sizes,
+  wrappingOptions,
   type BuildConfig,
 } from "@/data/buildYourOwn";
 import { formatCad } from "@/lib/format";
@@ -18,24 +19,24 @@ import { useCart } from "@/context/CartContext";
 
 const steps = [
   "Size",
-  "Candy & chocolate",
   "Colour theme",
-  "Packaging",
+  "Candies & chocolates",
+  "Ribbon",
+  "Wrapping",
   "Message",
-  "Name / logo",
-  "Accessories",
+  "Add-ons",
   "Preview",
 ] as const;
 
 const defaultConfig: BuildConfig = {
   sizeId: "classic",
+  colourId: "pink",
   candyIds: ["wrapped-assorted"],
   chocolateId: "none-chocolate",
-  colourId: "pink",
-  packagingId: "cellophane-classic",
+  ribbonId: "champagne-satin",
+  wrappingId: "cellophane-classic",
   message: "",
-  nameOrLogo: "",
-  accessoryIds: ["message-card"],
+  addOnIds: ["message-card"],
 };
 
 export default function BuildYourOwnClient() {
@@ -48,10 +49,11 @@ export default function BuildYourOwnClient() {
   const price = useMemo(() => calculateBuildPrice(config), [config]);
   const size = findOption(sizes, config.sizeId);
   const colour = findOption(colourThemes, config.colourId);
-  const packaging = findOption(packagingOptions, config.packagingId);
+  const wrapping = findOption(wrappingOptions, config.wrappingId);
   const chocolate = findOption(chocolateChoices, config.chocolateId);
+  const ribbon = findOption(ribbonColours, config.ribbonId);
   const selectedCandy = candyChoices.filter((t) => config.candyIds.includes(t.id));
-  const selectedAccessories = accessories.filter((a) => config.accessoryIds.includes(a.id));
+  const selectedAddOns = addOns.filter((a) => config.addOnIds.includes(a.id));
 
   function toggleCandy(id: string) {
     setConfig((prev) => {
@@ -65,25 +67,25 @@ export default function BuildYourOwnClient() {
     });
   }
 
-  function toggleAccessory(id: string) {
+  function toggleAddOn(id: string) {
     setConfig((prev) => {
-      if (id === "none-accessory") {
-        return { ...prev, accessoryIds: ["none-accessory"] };
+      if (id === "none-addon") {
+        return { ...prev, addOnIds: ["none-addon"] };
       }
-      const withoutNone = prev.accessoryIds.filter((t) => t !== "none-accessory");
+      const withoutNone = prev.addOnIds.filter((t) => t !== "none-addon");
       const exists = withoutNone.includes(id);
       const next = exists ? withoutNone.filter((t) => t !== id) : [...withoutNone, id];
-      return { ...prev, accessoryIds: next.length ? next : ["none-accessory"] };
+      return { ...prev, addOnIds: next.length ? next : ["none-addon"] };
     });
   }
 
   function validateStep(): boolean {
     setError("");
-    if (step === 1 && config.candyIds.length === 0) {
+    if (step === 2 && config.candyIds.length === 0) {
       setError("Select at least one candy option.");
       return false;
     }
-    if (step === 4 && config.message.trim().length > 400) {
+    if (step === 5 && config.message.trim().length > 400) {
       setError("Message must be 400 characters or fewer.");
       return false;
     }
@@ -103,12 +105,12 @@ export default function BuildYourOwnClient() {
   function addToCart() {
     const summary = [
       `Size: ${size?.name}`,
+      `Theme: ${colour?.name}`,
       `Candy: ${selectedCandy.map((t) => t.name).join(", ")}`,
       `Chocolate: ${chocolate?.name}`,
-      `Theme: ${colour?.name}`,
-      `Packaging: ${packaging?.name}`,
-      `Accessories: ${selectedAccessories.map((a) => a.name).join(", ")}`,
-      config.nameOrLogo.trim() ? `Name/logo: ${config.nameOrLogo.trim()}` : null,
+      `Ribbon: ${ribbon?.name}`,
+      `Wrapping: ${wrapping?.name}`,
+      `Add-ons: ${selectedAddOns.map((a) => a.name).join(", ")}`,
       config.message.trim() ? `Message: ${config.message.trim()}` : null,
     ]
       .filter(Boolean)
@@ -116,7 +118,7 @@ export default function BuildYourOwnClient() {
 
     addItem({
       id: `custom-${Date.now()}`,
-      name: "Custom VELORA Arrangement",
+      name: "Custom VELORA Candy Arrangement",
       price,
       image:
         "https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=800&q=80",
@@ -131,12 +133,12 @@ export default function BuildYourOwnClient() {
     <div className="container-page py-12 sm:py-16">
       <div className="max-w-2xl">
         <p className="text-[11px] uppercase tracking-[0.2em] text-antique-rose">
-          Concierge studio
+          Candy arrangement builder
         </p>
-        <h1 className="section-heading mt-2">Build Your Own Gift</h1>
+        <h1 className="section-heading mt-2">Build Your Own</h1>
         <p className="section-sub">
-          Choose size, candy and chocolate, colour theme, packaging, message, name or logo, and
-          accessories — with a live preview and CAD price.
+          Size → colour theme → candies & chocolates → ribbon → wrapping → message → add-ons →
+          preview. Live CAD price as you compose — simple on mobile, refined on desktop.
         </p>
       </div>
 
@@ -203,66 +205,6 @@ export default function BuildYourOwnClient() {
           )}
 
           {step === 1 && (
-            <div className="space-y-8">
-              <fieldset>
-                <legend className="font-display text-2xl text-deep-espresso">Candy</legend>
-                <div className="mt-6 grid gap-3">
-                  {candyChoices.map((opt) => (
-                    <label
-                      key={opt.id}
-                      className={`flex cursor-pointer items-center justify-between gap-4 rounded-sm border p-4 ${
-                        config.candyIds.includes(opt.id)
-                          ? "border-champagne-gold bg-rose-beige/40"
-                          : "border-deep-espresso/10"
-                      }`}
-                    >
-                      <span className="flex items-center gap-2 text-deep-espresso">
-                        <input
-                          type="checkbox"
-                          checked={config.candyIds.includes(opt.id)}
-                          onChange={() => toggleCandy(opt.id)}
-                          className="accent-[#C5A078]"
-                        />
-                        {opt.name}
-                      </span>
-                      <span className="text-sm text-deep-espresso/70">
-                        {opt.price ? `+${formatCad(opt.price)}` : "Base"}
-                      </span>
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
-              <fieldset>
-                <legend className="font-display text-xl text-deep-espresso">Chocolate</legend>
-                <div className="mt-4 grid gap-3">
-                  {chocolateChoices.map((opt) => (
-                    <label
-                      key={opt.id}
-                      className={`flex cursor-pointer items-center justify-between gap-4 rounded-sm border p-4 ${
-                        config.chocolateId === opt.id
-                          ? "border-champagne-gold bg-rose-beige/40"
-                          : "border-deep-espresso/10"
-                      }`}
-                    >
-                      <span className="flex items-center gap-2">
-                        <input
-                          type="radio"
-                          name="chocolate"
-                          checked={config.chocolateId === opt.id}
-                          onChange={() => setConfig((c) => ({ ...c, chocolateId: opt.id }))}
-                          className="accent-[#C5A078]"
-                        />
-                        {opt.name}
-                      </span>
-                      <span className="text-sm">{formatCad(opt.price)}</span>
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
-            </div>
-          )}
-
-          {step === 2 && (
             <fieldset>
               <legend className="font-display text-2xl text-deep-espresso">Colour theme</legend>
               <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
@@ -292,15 +234,105 @@ export default function BuildYourOwnClient() {
             </fieldset>
           )}
 
+          {step === 2 && (
+            <div className="space-y-8">
+              <fieldset>
+                <legend className="font-display text-2xl text-deep-espresso">Candies</legend>
+                <div className="mt-6 grid gap-3">
+                  {candyChoices.map((opt) => (
+                    <label
+                      key={opt.id}
+                      className={`flex cursor-pointer items-center justify-between gap-4 rounded-sm border p-4 ${
+                        config.candyIds.includes(opt.id)
+                          ? "border-champagne-gold bg-rose-beige/40"
+                          : "border-deep-espresso/10"
+                      }`}
+                    >
+                      <span className="flex items-center gap-2 text-deep-espresso">
+                        <input
+                          type="checkbox"
+                          checked={config.candyIds.includes(opt.id)}
+                          onChange={() => toggleCandy(opt.id)}
+                          className="accent-[#C5A078]"
+                        />
+                        {opt.name}
+                      </span>
+                      <span className="text-sm text-deep-espresso/70">
+                        {opt.price ? `+${formatCad(opt.price)}` : "Base"}
+                      </span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend className="font-display text-xl text-deep-espresso">Chocolates</legend>
+                <div className="mt-4 grid gap-3">
+                  {chocolateChoices.map((opt) => (
+                    <label
+                      key={opt.id}
+                      className={`flex cursor-pointer items-center justify-between gap-4 rounded-sm border p-4 ${
+                        config.chocolateId === opt.id
+                          ? "border-champagne-gold bg-rose-beige/40"
+                          : "border-deep-espresso/10"
+                      }`}
+                    >
+                      <span className="flex items-center gap-2">
+                        <input
+                          type="radio"
+                          name="chocolate"
+                          checked={config.chocolateId === opt.id}
+                          onChange={() => setConfig((c) => ({ ...c, chocolateId: opt.id }))}
+                          className="accent-[#C5A078]"
+                        />
+                        {opt.name}
+                      </span>
+                      <span className="text-sm">{formatCad(opt.price)}</span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            </div>
+          )}
+
           {step === 3 && (
             <fieldset>
-              <legend className="font-display text-2xl text-deep-espresso">Packaging</legend>
+              <legend className="font-display text-2xl text-deep-espresso">Ribbon</legend>
+              <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                {ribbonColours.map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => setConfig((c) => ({ ...c, ribbonId: opt.id }))}
+                    className={`rounded-sm border p-4 text-left transition ${
+                      config.ribbonId === opt.id
+                        ? "border-champagne-gold ring-1 ring-champagne-gold/40"
+                        : "border-deep-espresso/10"
+                    }`}
+                    aria-pressed={config.ribbonId === opt.id}
+                  >
+                    <span
+                      className="mb-3 block h-8 w-full rounded-sm border border-deep-espresso/10"
+                      style={{ background: opt.swatch }}
+                    />
+                    <span className="block text-sm text-deep-espresso">{opt.name}</span>
+                    <span className="text-xs text-deep-espresso/55">
+                      {opt.price ? `+${formatCad(opt.price)}` : "Included"}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+          )}
+
+          {step === 4 && (
+            <fieldset>
+              <legend className="font-display text-2xl text-deep-espresso">Wrapping</legend>
               <div className="mt-6 grid gap-3">
-                {packagingOptions.map((opt) => (
+                {wrappingOptions.map((opt) => (
                   <label
                     key={opt.id}
                     className={`flex cursor-pointer items-start justify-between gap-4 rounded-sm border p-4 ${
-                      config.packagingId === opt.id
+                      config.wrappingId === opt.id
                         ? "border-champagne-gold bg-rose-beige/40"
                         : "border-deep-espresso/10"
                     }`}
@@ -309,9 +341,9 @@ export default function BuildYourOwnClient() {
                       <span className="flex items-center gap-2">
                         <input
                           type="radio"
-                          name="packaging"
-                          checked={config.packagingId === opt.id}
-                          onChange={() => setConfig((c) => ({ ...c, packagingId: opt.id }))}
+                          name="wrapping"
+                          checked={config.wrappingId === opt.id}
+                          onChange={() => setConfig((c) => ({ ...c, wrappingId: opt.id }))}
                           className="accent-[#C5A078]"
                         />
                         <span className="font-medium text-deep-espresso">{opt.name}</span>
@@ -327,9 +359,9 @@ export default function BuildYourOwnClient() {
             </fieldset>
           )}
 
-          {step === 4 && (
+          {step === 5 && (
             <div>
-              <h2 className="font-display text-2xl text-deep-espresso">Custom message</h2>
+              <h2 className="font-display text-2xl text-deep-espresso">Gift message</h2>
               <p className="mt-2 text-sm text-deep-espresso/60">
                 Optional — printed on a keepsake card.
               </p>
@@ -345,33 +377,15 @@ export default function BuildYourOwnClient() {
             </div>
           )}
 
-          {step === 5 && (
-            <div>
-              <h2 className="font-display text-2xl text-deep-espresso">Name or logo</h2>
-              <p className="mt-2 text-sm text-deep-espresso/60">
-                Add a recipient name, monogram, or note that a logo file will follow for corporate
-                cards (+{formatCad(8)} when provided).
-              </p>
-              <input
-                className="input-field mt-6"
-                value={config.nameOrLogo}
-                onChange={(e) => setConfig((c) => ({ ...c, nameOrLogo: e.target.value }))}
-                placeholder="e.g. For Maya · or Company logo on card"
-                aria-label="Name or logo note"
-                maxLength={120}
-              />
-            </div>
-          )}
-
           {step === 6 && (
             <fieldset>
-              <legend className="font-display text-2xl text-deep-espresso">Accessories</legend>
+              <legend className="font-display text-2xl text-deep-espresso">Add-ons</legend>
               <div className="mt-6 grid gap-3">
-                {accessories.map((opt) => (
+                {addOns.map((opt) => (
                   <label
                     key={opt.id}
                     className={`flex cursor-pointer items-center justify-between gap-4 rounded-sm border p-4 ${
-                      config.accessoryIds.includes(opt.id)
+                      config.addOnIds.includes(opt.id)
                         ? "border-champagne-gold bg-rose-beige/40"
                         : "border-deep-espresso/10"
                     }`}
@@ -379,8 +393,8 @@ export default function BuildYourOwnClient() {
                     <span className="flex items-center gap-2 text-deep-espresso">
                       <input
                         type="checkbox"
-                        checked={config.accessoryIds.includes(opt.id)}
-                        onChange={() => toggleAccessory(opt.id)}
+                        checked={config.addOnIds.includes(opt.id)}
+                        onChange={() => toggleAddOn(opt.id)}
                         className="accent-[#C5A078]"
                       />
                       {opt.name}
@@ -401,6 +415,10 @@ export default function BuildYourOwnClient() {
                   <dd>{size?.name}</dd>
                 </div>
                 <div className="flex justify-between gap-4 border-b border-deep-espresso/8 pb-2">
+                  <dt className="text-deep-espresso/60">Colour</dt>
+                  <dd>{colour?.name}</dd>
+                </div>
+                <div className="flex justify-between gap-4 border-b border-deep-espresso/8 pb-2">
                   <dt className="text-deep-espresso/60">Candy</dt>
                   <dd className="text-right">{selectedCandy.map((t) => t.name).join(", ")}</dd>
                 </div>
@@ -409,25 +427,17 @@ export default function BuildYourOwnClient() {
                   <dd>{chocolate?.name}</dd>
                 </div>
                 <div className="flex justify-between gap-4 border-b border-deep-espresso/8 pb-2">
-                  <dt className="text-deep-espresso/60">Colour</dt>
-                  <dd>{colour?.name}</dd>
+                  <dt className="text-deep-espresso/60">Ribbon</dt>
+                  <dd>{ribbon?.name}</dd>
                 </div>
                 <div className="flex justify-between gap-4 border-b border-deep-espresso/8 pb-2">
-                  <dt className="text-deep-espresso/60">Packaging</dt>
-                  <dd>{packaging?.name}</dd>
+                  <dt className="text-deep-espresso/60">Wrapping</dt>
+                  <dd>{wrapping?.name}</dd>
                 </div>
                 <div className="flex justify-between gap-4 border-b border-deep-espresso/8 pb-2">
-                  <dt className="text-deep-espresso/60">Accessories</dt>
-                  <dd className="text-right">
-                    {selectedAccessories.map((a) => a.name).join(", ")}
-                  </dd>
+                  <dt className="text-deep-espresso/60">Add-ons</dt>
+                  <dd className="text-right">{selectedAddOns.map((a) => a.name).join(", ")}</dd>
                 </div>
-                {config.nameOrLogo.trim() && (
-                  <div className="flex justify-between gap-4 border-b border-deep-espresso/8 pb-2">
-                    <dt className="text-deep-espresso/60">Name / logo</dt>
-                    <dd className="text-right">{config.nameOrLogo.trim()}</dd>
-                  </div>
-                )}
                 {config.message.trim() && (
                   <div className="border-b border-deep-espresso/8 pb-2">
                     <dt className="text-deep-espresso/60">Message</dt>
@@ -451,7 +461,7 @@ export default function BuildYourOwnClient() {
               </button>
               {added && (
                 <p className="mt-3 text-sm text-antique-rose">
-                  Your custom arrangement is in the bag.{" "}
+                  Your custom candy arrangement is in the bag.{" "}
                   <a href="/cart" className="underline underline-offset-2">
                     View cart
                   </a>
@@ -496,25 +506,19 @@ export default function BuildYourOwnClient() {
                 }}
                 aria-hidden
               />
-              <div
-                className="absolute right-5 top-5 rounded-sm px-3 py-1.5 text-[10px] uppercase tracking-[0.16em] text-deep-espresso shadow-soft transition duration-500"
-                style={{ backgroundColor: colour?.swatch ?? "#E8C9C9" }}
-              >
-                {colour?.name}
-              </div>
             </div>
             <div className="space-y-3 p-6">
               <p className="text-[11px] uppercase tracking-[0.18em] text-antique-rose">
                 Live preview
               </p>
-              <h3 className="font-display text-2xl text-deep-espresso">Your VELORA gift</h3>
+              <h3 className="font-display text-2xl text-deep-espresso">Your candy arrangement</h3>
               <ul className="space-y-1.5 text-sm text-deep-espresso/70">
                 <li>
                   {size?.name} · {colour?.name}
                 </li>
                 <li>{selectedCandy.map((t) => t.name).join(", ")}</li>
                 <li>
-                  {chocolate?.name} · {packaging?.name}
+                  {ribbon?.name} · {wrapping?.name}
                 </li>
               </ul>
               <p className="pt-2 font-display text-3xl text-deep-espresso">

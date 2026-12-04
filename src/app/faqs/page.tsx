@@ -10,19 +10,19 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: "What does VELORA make?",
-    a: "Luxury candy arrangements, candy bouquets, chocolate gift arrangements, custom gift boxes, and gift hampers — for personal and corporate occasions.",
+    a: "Luxury candy arrangements and personalized gifts — never fruit baskets. Our signature edits are The Blush Edit, The Blue Edit, The Colour Pop, The Chocolate Edit, and The VELORA Grand.",
   },
   {
-    q: "What are your sample personal prices?",
-    a: "Sample CAD pricing: Petite $39, Classic $65, Signature $95, Grand $135. Build Your Own and featured products may vary with add-ons.",
+    q: "What are your personal prices?",
+    a: "CAD pricing: The Blush Edit $85, The Blue Edit $85, The Colour Pop $95, The Chocolate Edit $110, The VELORA Grand $155. Build Your Own and upgrades may add to the total.",
   },
   {
     q: "Can I personalize a gift?",
-    a: "Yes. Most products support messages, colour themes, ribbon choices, and name or logo-ready cards. Build Your Own lets you compose every detail with a live CAD price.",
+    a: "Yes. Products support colour options, personalization, gift messages, and upgrades (teddy, artificial flowers, plaque, premium ribbon, extra chocolates, custom message card). Build Your Own composes every detail with a live CAD price.",
   },
   {
     q: "Do you offer corporate / bulk gifts?",
-    a: "Yes. Visit Corporate Gifting for Employee, Client, Events, and Holiday collections, then request a quote. Sample ranges: Mini $35–45, Classic $65–85, Premium $100–125, Executive $150–200+.",
+    a: "Yes. Visit Corporate Gifting for employee, client, welcome, real estate, events, holiday, bulk, and branded programs, then request a quote.",
   },
   {
     q: "Do you deliver or offer pickup?",
@@ -31,6 +31,10 @@ const faqs = [
   {
     q: "Is payment live?",
     a: "Checkout validates your details and discount codes, and is Stripe/Shopify-ready. Successful charges are not faked — live payment processing is required before launch.",
+  },
+  {
+    q: "How do contact and corporate forms work?",
+    a: "Forms post to /api/inquiry. When RESEND_API_KEY + INQUIRY_TO_EMAIL (or FORMSPREE_ENDPOINT) are set on the host, inquiries reach the studio inbox. If secrets are missing, the form fails honestly — no fake success.",
   },
 ];
 

@@ -1,60 +1,99 @@
 import Image from "next/image";
 import Link from "next/link";
 import ProductCard from "@/components/ProductCard";
-import { getFeaturedProducts } from "@/data/products";
+import { occasions } from "@/data/collections";
+import { getBestSellers, getFeaturedProducts, products } from "@/data/products";
 
-const personalLinks = [
+const whyItems = [
   {
-    href: "/shop?collection=classic-candy-arrangements",
-    label: "Candy Arrangements",
-    copy: "Petite to Grand compositions of wrapped sweets and ribbons.",
+    title: "Candy, composed",
+    copy: "Arrangements of wrapped sweets and chocolate — never fruit baskets or generic fillers.",
   },
   {
-    href: "/shop?collection=personalized-candy-bouquets",
-    label: "Candy Bouquets",
-    copy: "Bouquet-style candy stems with colour themes and name cards.",
+    title: "Editorial presentation",
+    copy: "Cellophane, tissue, and champagne ribbon finished with the same care as fine floristry.",
   },
   {
-    href: "/shop?collection=custom-gift-boxes",
-    label: "Personalized Gift Boxes",
-    copy: "Ivory and espresso boxes ready for names, notes, and logos.",
+    title: "Personal & corporate",
+    copy: "One studio language for birthdays, thank-yous, client gifts, and bulk programs.",
   },
   {
-    href: "/shop?collection=chocolate-gift-arrangements",
-    label: "Chocolate Arrangements",
-    copy: "Truffles, bars, and cocoa-forward presentations.",
+    title: "Thoughtful customization",
+    copy: "Colour themes, messages, name cards, and upgrades — priced clearly before you add to cart.",
+  },
+];
+
+const testimonials = [
+  {
+    quote:
+      "The Blush Edit arrived looking like a boutique flower delivery — but better. Everyone asked where we ordered.",
+    name: "Amelia R.",
+    detail: "Birthday gift · Toronto",
   },
   {
-    href: "/shop?collection=luxury-gift-hampers",
-    label: "Luxury Gift Hampers",
-    copy: "Abundant candy and chocolate hampers for VIP moments.",
+    quote:
+      "We used The Chocolate Edit for client thank-yous. Polished, on-brand, and easy to scale for our team.",
+    name: "Jordan K.",
+    detail: "Corporate program · Ottawa",
   },
   {
-    href: "/build-your-own",
-    label: "Build Your Own Gift",
-    copy: "Compose size, sweets, colour, packaging, and message — live priced.",
+    quote:
+      "The VELORA Grand made our anniversary feel intentional. The presentation alone was worth it.",
+    name: "Priya & Daniel",
+    detail: "Milestone · Mississauga",
+  },
+];
+
+const instagramFrames = [
+  {
+    src: "https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=900&q=80",
+    alt: "Pink ribbon candy arrangement detail",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=900&q=80",
+    alt: "Chocolate arrangement with gold accents",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1582058091505-f87a2e55a40f?auto=format&fit=crop&w=900&q=80",
+    alt: "Multicolour candy composition",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=900&q=80",
+    alt: "Grand gift presentation with ribbons",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=900&q=80",
+    alt: "Luxury gift wrap and candy accents",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1481391319762-47dff72954d9?auto=format&fit=crop&w=900&q=80",
+    alt: "Chocolate truffles and cocoa tones",
   },
 ];
 
 export default function HomePage() {
-  const featured = getFeaturedProducts().slice(0, 4);
+  const signatures = getFeaturedProducts();
+  const bestSellers = getBestSellers().slice(0, 4);
+  const personalized = products.filter((p) =>
+    ["the-blush-edit", "the-colour-pop", "the-velora-grand"].includes(p.slug)
+  );
 
   return (
     <>
       <section className="relative min-h-[88vh] overflow-hidden">
         <Image
           src="https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=2400&q=85"
-          alt="Luxury candy and chocolate gift arrangements with ribbons and cellophane"
+          alt="Luxury candy arrangement with ribbons and cellophane"
           fill
           priority
           sizes="100vw"
-          className="object-cover object-[center_35%]"
+          className="object-cover object-[center_35%] animate-fade-in"
         />
         <div
-          className="absolute inset-0 bg-gradient-to-r from-[#493632]/72 via-[#493632]/45 to-[#E8C9C9]/15"
+          className="absolute inset-0 bg-gradient-to-r from-[#493632]/75 via-[#493632]/48 to-[#E8C9C9]/18"
           aria-hidden
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#493632]/45 via-transparent to-[#EADFD9]/15" aria-hidden />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#493632]/50 via-transparent to-[#EADFD9]/12" aria-hidden />
 
         <div className="container-page relative flex min-h-[88vh] flex-col justify-end pb-16 pt-28 sm:justify-center sm:pb-24 sm:pt-20">
           <div className="max-w-xl animate-fade-up text-warm-ivory">
@@ -65,11 +104,11 @@ export default function HomePage() {
               The Art of Luxury Gifting
             </p>
             <h1 className="mt-8 font-display text-3xl font-medium leading-tight sm:text-4xl md:text-5xl">
-              The Art of Giving, Beautifully Reimagined.
+              Make Every Moment Unforgettable.
             </h1>
             <p className="mt-5 max-w-md text-base leading-relaxed text-warm-ivory/85 sm:text-lg">
-              Thoughtfully curated gifts and personalized arrangements designed to make every
-              occasion unforgettable.
+              Thoughtfully curated candy arrangements and personalized gifts, beautifully presented
+              for every occasion.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Link href="/shop" className="btn-gold">
@@ -89,29 +128,51 @@ export default function HomePage() {
       <section className="container-page py-20 sm:py-28">
         <div className="mx-auto max-w-2xl text-center animate-fade-up">
           <div className="gold-rule mx-auto mb-6" />
-          <p className="text-[11px] uppercase tracking-[0.2em] text-antique-rose">Personal</p>
-          <h2 className="section-heading mt-2">Make Their Moment Special.</h2>
+          <p className="text-[11px] uppercase tracking-[0.2em] text-antique-rose">
+            Signature arrangements
+          </p>
+          <h2 className="section-heading mt-2">Five edits. One language of luxury.</h2>
           <p className="section-sub mx-auto">
-            Candy arrangements, bouquets, chocolate compositions, and custom boxes — composed in
-            blush, ivory, and champagne gold.
+            Candy arrangements composed in blush, blue, multicolour, chocolate, and grand statement
+            scale — each with its own photograph and CAD price.
           </p>
         </div>
 
-        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {personalLinks.map((item, i) => (
+        <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          {signatures.map((product, i) => (
             <Link
-              key={item.href}
-              href={item.href}
-              className="group border-t border-champagne-gold/45 pt-5 transition duration-300 hover:-translate-y-0.5"
-              style={{ animationDelay: `${i * 60}ms` }}
+              key={product.id}
+              href={`/shop/${product.slug}`}
+              className={`group relative block overflow-hidden rounded-sm ${
+                i === signatures.length - 1 && signatures.length % 3 === 2
+                  ? "sm:col-span-2 lg:col-span-1"
+                  : ""
+              } ${i === 0 || i === 3 ? "lg:row-span-1" : ""}`}
+              style={{ animationDelay: `${i * 80}ms` }}
             >
-              <h3 className="font-display text-2xl text-deep-espresso transition group-hover:text-[#5a433d]">
-                {item.label}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-deep-espresso/65">{item.copy}</p>
-              <span className="mt-4 inline-block text-[11px] uppercase tracking-[0.16em] text-champagne-gold transition group-hover:tracking-[0.22em]">
-                Explore
-              </span>
+              <div className="relative aspect-[4/5] overflow-hidden bg-rose-beige">
+                <Image
+                  src={product.images[0]}
+                  alt={product.name}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover transition duration-700 ease-out group-hover:scale-[1.05]"
+                />
+                <div
+                  className="absolute inset-0 bg-gradient-to-t from-[#493632]/75 via-[#493632]/15 to-transparent"
+                  aria-hidden
+                />
+                <div className="absolute inset-x-0 bottom-0 p-6 text-warm-ivory">
+                  <p className="text-[11px] uppercase tracking-[0.18em] text-champagne-gold">
+                    From CAD
+                  </p>
+                  <h3 className="mt-1 font-display text-3xl">{product.name}</h3>
+                  <p className="mt-2 text-sm text-warm-ivory/80">{product.shortDescription}</p>
+                  <span className="mt-4 inline-block text-[11px] uppercase tracking-[0.18em] text-champagne-gold transition group-hover:tracking-[0.24em]">
+                    View arrangement
+                  </span>
+                </div>
+              </div>
             </Link>
           ))}
         </div>
@@ -122,51 +183,76 @@ export default function HomePage() {
           <div className="mb-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="text-[11px] uppercase tracking-[0.2em] text-antique-rose">
-                Featured
+                Best Sellers
               </p>
-              <h2 className="section-heading mt-2">Sample arrangements</h2>
+              <h2 className="section-heading mt-2">Most-loved candy gifts</h2>
               <p className="mt-2 text-sm text-deep-espresso/60">
-                Sample CAD pricing — Petite $39 · Classic $65 · Signature $95 · Grand $135
+                Signature edits from $85 CAD — including The VELORA Grand at $155.
               </p>
             </div>
             <Link href="/shop" className="btn-secondary">
-              Shop personal gifts
+              Shop Personal Gifts
             </Link>
           </div>
           <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-            {featured.map((p) => (
+            {bestSellers.map((p) => (
               <ProductCard key={p.id} product={p} />
             ))}
           </div>
         </div>
       </section>
 
-      <section className="container-page grid items-center gap-10 py-20 lg:grid-cols-2 lg:gap-16 lg:py-28">
-        <div className="relative aspect-[4/5] overflow-hidden rounded-sm sm:aspect-[5/4] lg:aspect-[4/5]">
-          <Image
-            src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=1400&q=80"
-            alt="Ribbon-tied luxury gift box with candy and chocolate accents"
-            fill
-            sizes="(max-width: 1024px) 100vw, 50vw"
-            className="object-cover"
-          />
-        </div>
-        <div>
+      <section className="container-page py-20 sm:py-28">
+        <div className="mx-auto max-w-2xl text-center">
           <p className="text-[11px] uppercase tracking-[0.2em] text-antique-rose">
-            Concierge studio
+            Shop by Occasion
           </p>
-          <h2 className="section-heading mt-3">Compose a gift that feels unmistakably theirs.</h2>
-          <p className="section-sub">
-            Choose size, candy and chocolate, colour theme, packaging, accessories, and a personal
-            message — with a live preview and CAD price as you build.
+          <h2 className="section-heading mt-2">Gifts for the moment that matters.</h2>
+          <p className="section-sub mx-auto">
+            Browse by birthday, thank-you, romance, new baby, milestones, and more.
           </p>
-          <Link href="/build-your-own" className="btn-primary mt-8">
-            Build Your Own Gift
-          </Link>
+        </div>
+        <div className="mt-12 flex flex-wrap justify-center gap-3">
+          {occasions
+            .filter((o) => o.id !== "corporate")
+            .map((occasion) => (
+              <Link
+                key={occasion.id}
+                href={occasion.href}
+                className="rounded-sm border border-deep-espresso/15 bg-white/45 px-5 py-3 text-[11px] uppercase tracking-[0.16em] text-deep-espresso transition hover:border-champagne-gold hover:bg-rose-beige/60"
+              >
+                {occasion.name}
+              </Link>
+            ))}
         </div>
       </section>
 
-      <section className="relative overflow-hidden border-t border-deep-espresso/8 bg-deep-espresso py-20 text-warm-ivory">
+      <section className="border-y border-deep-espresso/8 bg-white/30 py-20 sm:py-24">
+        <div className="container-page">
+          <div className="mb-12 max-w-2xl">
+            <p className="text-[11px] uppercase tracking-[0.2em] text-antique-rose">
+              Personalized Gifts
+            </p>
+            <h2 className="section-heading mt-2">Make it unmistakably theirs.</h2>
+            <p className="section-sub">
+              Colour themes, recipient names, gift messages, and upgrades — or compose from scratch
+              in Build Your Own.
+            </p>
+          </div>
+          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+            {personalized.map((p) => (
+              <ProductCard key={p.id} product={p} />
+            ))}
+          </div>
+          <div className="mt-10">
+            <Link href="/build-your-own" className="btn-primary">
+              Build Your Own Arrangement
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="relative overflow-hidden bg-deep-espresso py-20 text-warm-ivory">
         <div
           className="pointer-events-none absolute inset-0 opacity-40"
           style={{
@@ -178,14 +264,15 @@ export default function HomePage() {
         <div className="container-page relative grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-center">
           <div>
             <p className="text-[11px] uppercase tracking-[0.22em] text-champagne-gold">
-              Corporate
+              Corporate Gifting
             </p>
             <h2 className="mt-3 font-display text-3xl sm:text-4xl">
-              Thoughtful Gifts. Lasting Impressions.
+              Thoughtful gifts. Lasting impressions.
             </h2>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-warm-ivory/70">
-              Employee appreciation, client thank-yous, events, and holiday programs — composed
-              with the same editorial care as our personal candy collections.
+              Employee appreciation, client thank-yous, welcome gifts, real estate closings, events,
+              holidays, bulk orders, and branded programs — composed with the same editorial care as
+              our personal candy collections.
             </p>
           </div>
           <div className="lg:text-right">
@@ -193,6 +280,92 @@ export default function HomePage() {
               Explore Corporate Gifting
             </Link>
           </div>
+        </div>
+      </section>
+
+      <section className="container-page py-20 sm:py-28">
+        <div className="mx-auto max-w-2xl text-center">
+          <div className="gold-rule mx-auto mb-6" />
+          <p className="text-[11px] uppercase tracking-[0.2em] text-antique-rose">Why VELORA?</p>
+          <h2 className="section-heading mt-2">Luxury you can feel in the unwrapping.</h2>
+        </div>
+        <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {whyItems.map((item) => (
+            <div key={item.title} className="border-t border-champagne-gold/45 pt-5">
+              <h3 className="font-display text-2xl text-deep-espresso">{item.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-deep-espresso/65">{item.copy}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="border-y border-deep-espresso/8 bg-white/35 py-20 sm:py-24">
+        <div className="container-page">
+          <div className="mx-auto mb-12 max-w-2xl text-center">
+            <p className="text-[11px] uppercase tracking-[0.2em] text-antique-rose">
+              Testimonials
+            </p>
+            <h2 className="section-heading mt-2">Words from those who gave — and received.</h2>
+          </div>
+          <div className="grid gap-8 lg:grid-cols-3">
+            {testimonials.map((t) => (
+              <blockquote
+                key={t.name}
+                className="border-l border-champagne-gold/50 pl-6"
+              >
+                <p className="font-display text-xl leading-relaxed text-deep-espresso">
+                  “{t.quote}”
+                </p>
+                <footer className="mt-5 text-sm text-deep-espresso/60">
+                  <span className="font-medium text-deep-espresso">{t.name}</span>
+                  <span className="mt-1 block text-[11px] uppercase tracking-[0.14em] text-antique-rose">
+                    {t.detail}
+                  </span>
+                </footer>
+              </blockquote>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="container-page py-20 sm:py-28">
+        <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="text-[11px] uppercase tracking-[0.2em] text-antique-rose">
+              Instagram
+            </p>
+            <h2 className="section-heading mt-2">Follow the studio.</h2>
+            <p className="mt-2 text-sm text-deep-espresso/60">
+              Arrangement details, ribbon finishes, and seasonal colour stories.
+            </p>
+          </div>
+          <a
+            href="https://instagram.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-secondary"
+          >
+            @velora
+          </a>
+        </div>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:gap-4">
+          {instagramFrames.map((frame) => (
+            <a
+              key={frame.src}
+              href="https://instagram.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group relative aspect-square overflow-hidden rounded-sm bg-rose-beige"
+            >
+              <Image
+                src={frame.src}
+                alt={frame.alt}
+                fill
+                sizes="(max-width: 640px) 50vw, 33vw"
+                className="object-cover transition duration-700 group-hover:scale-[1.06]"
+              />
+            </a>
+          ))}
         </div>
       </section>
     </>

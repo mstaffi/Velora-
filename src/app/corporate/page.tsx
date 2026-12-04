@@ -6,7 +6,7 @@ import CorporateForm from "@/components/CorporateForm";
 export const metadata: Metadata = {
   title: "Corporate Gifting",
   description:
-    "VELORA corporate gifting — elevate employee, client, event, and holiday gifts with candy arrangements and chocolate presentations. Request a corporate quote.",
+    "VELORA corporate gifting — employee, client, welcome, real estate, events, holiday, bulk, and branded candy arrangement programs. Request a quote.",
 };
 
 const collections = [
@@ -19,6 +19,14 @@ const collections = [
     copy: "Refined arrangements that reflect your brand’s care — logo-ready cards available.",
   },
   {
+    title: "Welcome / Onboarding",
+    copy: "Warm first-day and new-hire gifts that feel personal, not transactional.",
+  },
+  {
+    title: "Real Estate",
+    copy: "Closing gifts and open-house moments with polished presentation and local delivery notes.",
+  },
+  {
     title: "Events & Experiences",
     copy: "Scaled programs with consistent presentation for launches, retreats, and milestones.",
   },
@@ -26,13 +34,21 @@ const collections = [
     title: "Holiday Programs",
     copy: "Seasonal candy and chocolate collections with coordinated ribbons and cards.",
   },
+  {
+    title: "Bulk Orders",
+    copy: "Quantity-friendly pricing paths with reliable lead times and clear CAD ranges.",
+  },
+  {
+    title: "Branded Programs",
+    copy: "Logo-ready cards, colour-matched ribbons, and packaging that carries your identity.",
+  },
 ];
 
 const sampleRanges = [
-  { tier: "Mini", range: "$35–45", note: "Petite thank-yous & desk gifts" },
-  { tier: "Classic", range: "$65–85", note: "Signature candy arrangements" },
-  { tier: "Premium", range: "$100–125", note: "Elevated chocolate & custom boxes" },
-  { tier: "Executive", range: "$150–200+", note: "VIP hampers & grand showpieces" },
+  { tier: "Classic", range: "$85", note: "The Blush Edit & The Blue Edit" },
+  { tier: "Colour Pop", range: "$95", note: "Multicolour celebration arrangements" },
+  { tier: "Chocolate", range: "$110", note: "Cocoa-forward luxury edits" },
+  { tier: "Grand", range: "$155+", note: "The VELORA Grand & VIP showpieces" },
 ];
 
 export default function CorporatePage() {
@@ -58,7 +74,7 @@ export default function CorporatePage() {
             </h1>
             <p className="mt-4 max-w-lg text-base text-warm-ivory/80">
               Thoughtful gifts. Lasting impressions. VELORA composes corporate candy arrangements
-              and chocolate presentations with the same editorial care as our personal collections.
+              with the same editorial care as our personal collections.
             </p>
             <Link href="#quote" className="btn-gold mt-8 inline-flex">
               Request a Corporate Quote
@@ -69,10 +85,10 @@ export default function CorporatePage() {
 
       <section className="container-page py-16 sm:py-20">
         <div className="mb-10 max-w-2xl">
-          <h2 className="section-heading">Collections</h2>
+          <h2 className="section-heading">Programs</h2>
           <p className="section-sub">
-            Four programs designed for relationships that matter — employees, clients, events, and
-            the holidays.
+            Eight pathways for relationships that matter — from employee thank-yous to branded bulk
+            programs.
           </p>
         </div>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -90,8 +106,8 @@ export default function CorporatePage() {
           <div className="mb-10 max-w-2xl">
             <h2 className="section-heading">Sample ranges (CAD)</h2>
             <p className="section-sub">
-              Guide pricing for planning. Bulk quantities, branding, and delivery are confirmed via
-              quote.
+              Guide pricing aligned to our signature personal edits. Bulk quantities, branding, and
+              delivery are confirmed via quote.
             </p>
           </div>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -119,9 +135,9 @@ export default function CorporatePage() {
         <div>
           <h2 className="section-heading">Request a Corporate Quote</h2>
           <p className="section-sub">
-            Share quantities, timing, colour themes, and branding needs. We’ll reply with curated
-            options and a clear path to production. Form validation works now; email routing needs
-            a backend before launch.
+            Share quantities, timing, colour themes, and branding needs. When inquiry email is
+            connected (Resend or Formspree), your request reaches the studio inbox. If secrets are
+            missing, the form fails honestly — no fake success.
           </p>
         </div>
         <CorporateForm />

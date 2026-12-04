@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 
 type Fields = {
   name: string;
@@ -17,9 +17,26 @@ export default function ContactForm() {
     message: "",
   });
   const [errors, setErrors] = useState<Partial<Record<keyof Fields, string>>>({});
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");
+  const [serverError, setServerError] = useState("");
+  const [deliveryConfigured, setDeliveryConfigured] = useState<boolean | null>(null);
 
-  function onSubmit(e: FormEvent) {
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/inquiry")
+      .then((r) => r.json())
+      .then((data: { configured?: boolean }) => {
+        if (!cancelled) setDeliveryConfigured(Boolean(data.configured));
+      })
+      .catch(() => {
+        if (!cancelled) setDeliveryConfigured(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  async function onSubmit(e: FormEvent) {
     e.preventDefault();
     const next: Partial<Record<keyof Fields, string>> = {};
     if (!fields.name.trim()) next.name = "Name is required.";
@@ -31,11 +48,52 @@ export default function ContactForm() {
     }
     setErrors(next);
     if (Object.keys(next).length) return;
-    setSent(true);
+
+    setStatus("sending");
+    setServerError("");
+
+    try {
+      const res = await fetch("/api/inquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: "contact",
+          fields: {
+            name: fields.name.trim(),
+            email: fields.email.trim(),
+            topic: fields.topic,
+            message: fields.message.trim(),
+          },
+        }),
+      });
+      const data = (await res.json()) as { ok?: boolean; error?: string };
+      if (!res.ok || !data.ok) {
+        setStatus("failed");
+        setServerError(
+          data.error ||
+            "Your message could not be delivered. Please try again later."
+        );
+        return;
+      }
+      setStatus("sent");
+      setFields({ name: "", email: "", topic: "general", message: "" });
+    } catch {
+      setStatus("failed");
+      setServerError("Network error — your message was not sent.");
+    }
   }
 
   return (
     <form onSubmit={onSubmit} className="space-y-4" noValidate>
+      {deliveryConfigured === false && (
+        <p
+          className="rounded-sm border border-antique-rose/40 bg-rose-beige/50 px-4 py-3 text-sm text-deep-espresso/80"
+          role="status"
+        >
+          Contact email is not connected yet. Messages will fail until inquiry secrets are set on
+          the host.
+        </p>
+      )}
       <div>
         <label htmlFor="contact-name" className="label-field">
           Name
@@ -46,7 +104,7 @@ export default function ContactForm() {
           value={fields.name}
           onChange={(e) => {
             setFields((f) => ({ ...f, name: e.target.value }));
-            setSent(false);
+            setStatus("idle");
           }}
           autoComplete="name"
         />
@@ -63,7 +121,7 @@ export default function ContactForm() {
           value={fields.email}
           onChange={(e) => {
             setFields((f) => ({ ...f, email: e.target.value }));
-            setSent(false);
+            setStatus("idle");
           }}
           autoComplete="email"
         />
@@ -96,19 +154,22 @@ export default function ContactForm() {
           value={fields.message}
           onChange={(e) => {
             setFields((f) => ({ ...f, message: e.target.value }));
-            setSent(false);
+            setStatus("idle");
           }}
         />
         {errors.message && <p className="mt-1 text-xs text-red-700">{errors.message}</p>}
       </div>
-      <button type="submit" className="btn-primary">
-        Send message
+      <button type="submit" className="btn-primary" disabled={status === "sending"}>
+        {status === "sending" ? "Sending…" : "Send message"}
       </button>
-      {sent && (
+      {status === "sent" && (
         <p className="text-sm text-deep-espresso/70" role="status">
-          Thanks — your message validated successfully. Delivery to our inbox requires a form
-          backend or email service before launch. Meanwhile, write us at{" "}
-          <span className="text-antique-rose">hello@velora.example</span>.
+          Thank you — your message was delivered to the VELORA studio.
+        </p>
+      )}
+      {status === "failed" && serverError && (
+        <p className="text-sm text-red-800" role="alert">
+          {serverError}
         </p>
       )}
     </form>

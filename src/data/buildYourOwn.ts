@@ -7,14 +7,24 @@ export type Option = {
 };
 
 export const sizes: Option[] = [
-  { id: "petite", name: "Petite", price: 39, description: "Intimate candy cluster, 8–12 pieces" },
-  { id: "classic", name: "Classic", price: 65, description: "Signature arrangement, 14–20 pieces" },
-  { id: "signature", name: "Signature", price: 95, description: "Elevated height with chocolate accents" },
-  { id: "grand", name: "Grand", price: 135, description: "Abundant showpiece, 24+ pieces" },
+  { id: "classic", name: "Classic", price: 85, description: "Signature arrangement height, 16–22 pieces" },
+  { id: "elevated", name: "Elevated", price: 110, description: "Taller composition with richer chocolate accents" },
+  { id: "grand", name: "Grand", price: 155, description: "Large statement showpiece, 28+ pieces" },
 ];
 
-/** @deprecated Prefer `sizes` — kept as alias for any residual imports */
+/** @deprecated Prefer `sizes` */
 export const boxSizes = sizes;
+
+export const colourThemes: Option[] = [
+  { id: "pink", name: "Pink / Blush", price: 0, swatch: "#E8C9C9" },
+  { id: "blue", name: "Blue", price: 0, swatch: "#A8C4D8" },
+  { id: "rainbow", name: "Multicolour", price: 8, swatch: "#C5A078" },
+  { id: "chocolate", name: "Chocolate / Espresso", price: 0, swatch: "#493632" },
+  { id: "custom", name: "Custom palette", price: 14, swatch: "#B98F91" },
+];
+
+/** @deprecated Prefer `colourThemes` */
+export const boxColours = colourThemes;
 
 export const candyChoices: Option[] = [
   { id: "wrapped-assorted", name: "Assorted Wrapped Candies", price: 0, description: "Included base selection" },
@@ -32,23 +42,21 @@ export const chocolateChoices: Option[] = [
   { id: "mixed-chocolate", name: "Mixed Chocolate Accent Set", price: 24 },
 ];
 
-export const colourThemes: Option[] = [
-  { id: "pink", name: "Pink", price: 0, swatch: "#E8C9C9" },
-  { id: "blue", name: "Blue", price: 0, swatch: "#A8C4D8" },
-  { id: "rainbow", name: "Rainbow", price: 6, swatch: "#C5A078" },
-  { id: "chocolate", name: "Chocolate", price: 0, swatch: "#493632" },
-  { id: "custom", name: "Custom palette", price: 12, swatch: "#B98F91" },
+export const ribbonColours: Option[] = [
+  { id: "champagne-satin", name: "Champagne Satin", price: 0, swatch: "#C5A078" },
+  { id: "antique-rose", name: "Antique Rose", price: 0, swatch: "#B98F91" },
+  { id: "ivory", name: "Warm Ivory", price: 0, swatch: "#F7F0E9" },
+  { id: "espresso", name: "Deep Espresso", price: 0, swatch: "#493632" },
+  { id: "blush", name: "Dusty Rose", price: 0, swatch: "#E8C9C9" },
+  { id: "premium-cascade", name: "Premium Cascade Upgrade", price: 12, swatch: "#C5A078" },
 ];
 
-/** @deprecated Prefer `colourThemes` */
-export const boxColours = colourThemes;
-
-export const packagingOptions: Option[] = [
+export const wrappingOptions: Option[] = [
   {
     id: "cellophane-classic",
     name: "Classic Cellophane",
     price: 0,
-    description: "Clear wrap with tissue layers",
+    description: "Clear wrap with soft tissue layers",
   },
   {
     id: "fan-wrap",
@@ -62,52 +70,47 @@ export const packagingOptions: Option[] = [
     price: 18,
     description: "Warm ivory or espresso box with satin ribbon",
   },
-  {
-    id: "hamper-base",
-    name: "Hamper Base",
-    price: 28,
-    description: "Elevated tray presentation for grand gifts",
-  },
 ];
 
-export const accessories: Option[] = [
-  { id: "none-accessory", name: "No accessories", price: 0 },
+/** Alias used by packaging step naming */
+export const packagingOptions = wrappingOptions;
+
+export const addOns: Option[] = [
+  { id: "none-addon", name: "No add-ons", price: 0 },
+  { id: "teddy", name: "Plush Teddy Accent", price: 18 },
+  { id: "artificial-flowers", name: "Artificial Flower Accents", price: 22 },
+  { id: "plaque", name: "Keepsake Name Plaque", price: 16 },
+  { id: "extra-chocolates", name: "Extra Chocolates", price: 24 },
   { id: "message-card", name: "Keepsake Message Card", price: 0 },
   { id: "name-card", name: "Personalized Name Card", price: 8 },
-  { id: "logo-card", name: "Logo-Ready Card Insert", price: 14 },
-  { id: "champagne-ribbon", name: "Champagne Ribbon Upgrade", price: 6 },
-  { id: "balloon-accent", name: "Mini Balloon Accent", price: 12 },
 ];
 
-/** Legacy option sets retained so older step labels degrade gracefully if referenced */
+/** @deprecated Prefer `addOns` */
+export const accessories = addOns;
+
 export const treats = candyChoices;
 export const florals: Option[] = [];
-export const personalItems = accessories;
-export const ribbonColours: Option[] = [
-  { id: "champagne-satin", name: "Champagne Satin", price: 0, swatch: "#C5A078" },
-  { id: "antique-rose", name: "Antique Rose", price: 0, swatch: "#B98F91" },
-  { id: "ivory", name: "Warm Ivory", price: 0, swatch: "#F7F0E9" },
-  { id: "espresso", name: "Deep Espresso", price: 0, swatch: "#493632" },
-  { id: "blush", name: "Dusty Rose", price: 0, swatch: "#E8C9C9" },
-];
+export const personalItems = addOns;
 
 export const BUILD_BASE_FEE = 0;
 
 export type BuildConfig = {
   sizeId: string;
+  colourId: string;
   candyIds: string[];
   chocolateId: string;
-  colourId: string;
-  packagingId: string;
+  ribbonId: string;
+  wrappingId: string;
   message: string;
-  nameOrLogo: string;
-  accessoryIds: string[];
-  /** Legacy fields for compatibility */
+  addOnIds: string[];
+  /** Legacy compatibility */
+  packagingId?: string;
+  nameOrLogo?: string;
+  accessoryIds?: string[];
   colourIdLegacy?: string;
   treatIds?: string[];
   floralId?: string;
   personalId?: string;
-  ribbonId?: string;
   referenceImageName?: string;
 };
 
@@ -118,20 +121,21 @@ export function findOption(options: Option[], id: string): Option | undefined {
 export function calculateBuildPrice(config: BuildConfig): number {
   const size = findOption(sizes, config.sizeId);
   const colour = findOption(colourThemes, config.colourId);
-  const packaging = findOption(packagingOptions, config.packagingId);
+  const wrappingId = config.wrappingId || config.packagingId || "cellophane-classic";
+  const wrapping = findOption(wrappingOptions, wrappingId);
   const chocolate = findOption(chocolateChoices, config.chocolateId);
+  const ribbon = findOption(ribbonColours, config.ribbonId || "champagne-satin");
 
   const candyTotal = (config.candyIds ?? []).reduce((sum, id) => {
     const t = findOption(candyChoices, id);
     return sum + (t?.price ?? 0);
   }, 0);
 
-  const accessoryTotal = (config.accessoryIds ?? []).reduce((sum, id) => {
-    const a = findOption(accessories, id);
+  const addOnIds = config.addOnIds ?? config.accessoryIds ?? [];
+  const addOnTotal = addOnIds.reduce((sum, id) => {
+    const a = findOption(addOns, id);
     return sum + (a?.price ?? 0);
   }, 0);
-
-  const nameLogoFee = config.nameOrLogo.trim() ? 8 : 0;
 
   return (
     BUILD_BASE_FEE +
@@ -139,8 +143,8 @@ export function calculateBuildPrice(config: BuildConfig): number {
     candyTotal +
     (chocolate?.price ?? 0) +
     (colour?.price ?? 0) +
-    (packaging?.price ?? 0) +
-    accessoryTotal +
-    nameLogoFee
+    (ribbon?.price ?? 0) +
+    (wrapping?.price ?? 0) +
+    addOnTotal
   );
 }
