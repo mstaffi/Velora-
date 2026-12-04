@@ -3,9 +3,9 @@ import { Suspense } from "react";
 import ShopClient from "@/components/ShopClient";
 
 export const metadata: Metadata = {
-  title: "Shop Gift Collections",
+  title: "Shop Personal Gifts",
   description:
-    "Browse VELORA luxury gift collections — birthday, romance, corporate-ready hampers, and more. Prices in CAD.",
+    "Browse VELORA candy arrangements, bouquets, chocolate gifts, and custom boxes. Colour themes Pink, Blue, Rainbow, Chocolate, Custom. Prices in CAD.",
 };
 
 export default function ShopPage() {

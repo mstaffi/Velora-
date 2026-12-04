@@ -2,47 +2,66 @@ export type Collection = {
   slug: string;
   name: string;
   description: string;
+  group: "arrangement" | "bouquet" | "chocolate" | "box" | "hamper";
 };
 
 export const collections: Collection[] = [
   {
-    slug: "birthday-gifting",
-    name: "Birthday Gifting",
-    description: "Celebrate another year with curated luxury that feels personal.",
+    slug: "petite-candy-arrangements",
+    name: "Petite Candy Arrangements",
+    description: "Intimate compositions of wrapped sweets — perfect for a thoughtful hello.",
+    group: "arrangement",
   },
   {
-    slug: "congratulations",
-    name: "Congratulations",
-    description: "Mark milestones with gifts that speak of pride and elegance.",
+    slug: "classic-candy-arrangements",
+    name: "Classic Candy Arrangements",
+    description: "Our signature size: cellophane, ribbons, and a balanced candy story.",
+    group: "arrangement",
   },
   {
-    slug: "anniversary-romance",
-    name: "Anniversary & Romance",
-    description: "Romantic gestures designed for lasting memories.",
+    slug: "signature-candy-arrangements",
+    name: "Signature Candy Arrangements",
+    description: "Elevated arrangements with chocolate bars, message cards, and fan wrapping.",
+    group: "arrangement",
   },
   {
-    slug: "graduation",
-    name: "Graduation",
-    description: "Honour achievement with refined keepsakes and treats.",
+    slug: "grand-candy-arrangements",
+    name: "Grand Candy Arrangements",
+    description: "Abundant showpieces for milestones that deserve a grand entrance.",
+    group: "arrangement",
   },
   {
-    slug: "baby-new-beginnings",
-    name: "Baby & New Beginnings",
-    description: "Welcome new life with soft, thoughtful luxury.",
+    slug: "personalized-candy-bouquets",
+    name: "Personalized Candy Bouquets",
+    description: "Bouquet-style candy compositions with colour themes and keepsake cards.",
+    group: "bouquet",
   },
   {
-    slug: "thank-you-appreciation",
-    name: "Thank You & Appreciation",
-    description: "Express gratitude with gifts that feel considered.",
+    slug: "chocolate-gift-arrangements",
+    name: "Chocolate Gift Arrangements",
+    description: "Chocolate-forward gifts — bars, truffles, and cocoa-rich presentations.",
+    group: "chocolate",
   },
   {
-    slug: "just-because",
-    name: "Just Because",
-    description: "Spontaneous luxury for moments that need no occasion.",
+    slug: "custom-gift-boxes",
+    name: "Custom Gift Boxes",
+    description: "Personalized boxes with name, logo-ready cards, and curated treats.",
+    group: "box",
   },
   {
     slug: "luxury-gift-hampers",
     name: "Luxury Gift Hampers",
-    description: "Abundant, beautifully composed hampers for every celebration.",
+    description: "Generous hampers of candy, chocolate, and finishing details for VIP moments.",
+    group: "hamper",
   },
 ];
+
+export const colourThemes = [
+  { id: "pink", name: "Pink", swatch: "#E8C9C9" },
+  { id: "blue", name: "Blue", swatch: "#A8C4D8" },
+  { id: "rainbow", name: "Rainbow", swatch: "#C5A078" },
+  { id: "chocolate", name: "Chocolate", swatch: "#493632" },
+  { id: "custom", name: "Custom", swatch: "#B98F91" },
+] as const;
+
+export type ColourThemeId = (typeof colourThemes)[number]["id"];

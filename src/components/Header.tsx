@@ -7,10 +7,10 @@ import { useCart } from "@/context/CartContext";
 
 const links = [
   { href: "/", label: "Home" },
-  { href: "/shop", label: "Shop Gifts" },
+  { href: "/shop", label: "Shop Personal" },
   { href: "/build-your-own", label: "Build Your Own" },
-  { href: "/corporate", label: "Corporate Gifting" },
-  { href: "/our-story", label: "Our Story" },
+  { href: "/corporate", label: "Corporate" },
+  { href: "/our-story", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
 

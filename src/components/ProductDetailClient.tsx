@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import type { Product } from "@/data/products";
-import { collections } from "@/data/collections";
+import { collections, colourThemes } from "@/data/collections";
 import { formatCad } from "@/lib/format";
 import { useCart } from "@/context/CartContext";
 
@@ -19,6 +19,7 @@ export default function ProductDetailClient({ product }: { product: Product }) {
   const [error, setError] = useState("");
 
   const collection = collections.find((c) => c.slug === product.collection);
+  const theme = colourThemes.find((t) => t.id === product.colourTheme);
 
   function handleAdd() {
     setError("");
@@ -108,6 +109,7 @@ export default function ProductDetailClient({ product }: { product: Product }) {
         <div>
           <p className="text-[11px] uppercase tracking-[0.2em] text-antique-rose">
             {collection?.name ?? "Collection"}
+            {theme ? ` · ${theme.name}` : ""}
           </p>
           <h1 className="mt-2 font-display text-4xl text-deep-espresso sm:text-5xl">
             {product.name}

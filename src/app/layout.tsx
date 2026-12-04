@@ -27,11 +27,11 @@ export const metadata: Metadata = {
     template: "%s · VELORA",
   },
   description:
-    "VELORA is a luxury personalized gifting company based in Ontario, Canada. Thoughtfully curated gifts designed to make life’s special moments unforgettable.",
+    "VELORA — The Art of Luxury Gifting. Thoughtfully curated candy arrangements and personalized gifts designed to make every occasion unforgettable. Ontario, Canada.",
   openGraph: {
     title: "VELORA — The Art of Luxury Gifting",
     description:
-      "Thoughtfully curated luxury gifts, designed to make life’s special moments even more beautiful.",
+      "The art of giving, beautifully reimagined — candy arrangements, chocolate gifts, and corporate programs.",
     locale: "en_CA",
     type: "website",
   },

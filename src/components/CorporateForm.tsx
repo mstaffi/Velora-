@@ -180,7 +180,7 @@ export default function CorporateForm() {
       </div>
 
       <button type="submit" className="btn-gold w-full sm:w-auto">
-        Let’s Create Something Exceptional
+        Request a Corporate Quote
       </button>
 
       {sent && (
