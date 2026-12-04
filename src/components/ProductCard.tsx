@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import type { Product } from "@/data/products";
+import { colourThemes } from "@/data/collections";
 import { formatCad } from "@/lib/format";
 import { useCart } from "@/context/CartContext";
 
@@ -54,6 +55,8 @@ export default function ProductCard({ product }: { product: Product }) {
           {product.shortDescription}
         </p>
         <p className="mb-4 text-[11px] uppercase tracking-[0.14em] text-antique-rose">
+          {colourThemes.find((t) => t.id === product.colourTheme)?.name ?? "Custom"}
+          {" · "}
           {product.customizationAvailable ? "Customization available" : "Ready to gift"}
         </p>
         <div className="mt-auto flex gap-2">

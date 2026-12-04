@@ -14,7 +14,7 @@ export default function AnnouncementBar() {
         aria-hidden
       />
       <p className="relative px-4 py-2.5 uppercase">
-        Thoughtfully curated. Beautifully gifted. Now accepting orders.
+        The art of giving — candy arrangements &amp; personalized gifts · CAD
       </p>
     </div>
   );

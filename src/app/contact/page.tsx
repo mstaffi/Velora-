@@ -95,6 +95,21 @@ export default function ContactPage() {
                 </div>
               ))}
             </dl>
+            <p className="mt-6 text-sm text-deep-espresso/65">
+              See the full{" "}
+              <a href="/faqs" className="text-antique-rose underline underline-offset-2">
+                FAQs
+              </a>
+              ,{" "}
+              <a href="/shipping" className="text-antique-rose underline underline-offset-2">
+                Shipping
+              </a>
+              , and{" "}
+              <a href="/returns" className="text-antique-rose underline underline-offset-2">
+                Returns
+              </a>{" "}
+              pages.
+            </p>
           </div>
         </div>
       </div>

@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import BuildYourOwnClient from "@/components/BuildYourOwnClient";
 
 export const metadata: Metadata = {
-  title: "Build Your Own Gift Box",
+  title: "Build Your Own Gift",
   description:
-    "Compose a personalized VELORA luxury gift box — choose size, colour, treats, florals, ribbon, and message with live pricing in CAD.",
+    "Compose a personalized VELORA candy arrangement — choose size, candy and chocolate, colour theme, packaging, message, name or logo, and accessories with live CAD pricing.",
 };
 
 export default function BuildYourOwnPage() {

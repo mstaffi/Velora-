@@ -2,25 +2,23 @@ import Link from "next/link";
 import NewsletterForm from "@/components/NewsletterForm";
 
 const shopLinks = [
-  { href: "/shop", label: "All Gifts" },
-  { href: "/shop?collection=birthday-gifting", label: "Birthday" },
-  { href: "/shop?collection=anniversary-romance", label: "Romance" },
-  { href: "/shop?collection=luxury-gift-hampers", label: "Hampers" },
+  { href: "/shop", label: "Shop Personal" },
+  { href: "/corporate", label: "Corporate" },
   { href: "/build-your-own", label: "Build Your Own" },
 ];
 
-const serviceLinks = [
+const companyLinks = [
+  { href: "/our-story", label: "About" },
   { href: "/contact", label: "Contact" },
-  { href: "/contact#faq", label: "FAQ" },
-  { href: "/contact#delivery", label: "Delivery & Pickup" },
-  { href: "/account", label: "Account" },
+  { href: "/faqs", label: "FAQs" },
+  { href: "/shipping", label: "Shipping" },
+  { href: "/returns", label: "Returns" },
 ];
 
-const corporateLinks = [
-  { href: "/corporate", label: "Corporate Gifting" },
-  { href: "/our-story", label: "Our Story" },
+const legalLinks = [
   { href: "/privacy", label: "Privacy" },
   { href: "/terms", label: "Terms" },
+  { href: "/account", label: "Account" },
 ];
 
 export default function Footer() {
@@ -31,7 +29,8 @@ export default function Footer() {
           <p className="font-display text-2xl tracking-[0.28em]">VELORA</p>
           <p className="text-sm italic text-warm-ivory/70">The Art of Luxury Gifting.</p>
           <p className="max-w-xs text-sm leading-relaxed text-warm-ivory/60">
-            Luxury personalized gifts, thoughtfully curated in Ontario, Canada.
+            Thoughtfully curated candy arrangements and personalized gifts, composed in Ontario,
+            Canada.
           </p>
           <a
             href="https://instagram.com"
@@ -63,10 +62,10 @@ export default function Footer() {
 
         <div>
           <p className="mb-4 text-[11px] uppercase tracking-[0.2em] text-champagne-gold">
-            Customer Service
+            Help
           </p>
           <ul className="space-y-2.5">
-            {serviceLinks.map((l) => (
+            {companyLinks.map((l) => (
               <li key={l.href}>
                 <Link
                   href={l.href}
@@ -78,10 +77,10 @@ export default function Footer() {
             ))}
           </ul>
           <p className="mb-4 mt-8 text-[11px] uppercase tracking-[0.2em] text-champagne-gold">
-            Corporate
+            Legal
           </p>
           <ul className="space-y-2.5">
-            {corporateLinks.map((l) => (
+            {legalLinks.map((l) => (
               <li key={l.href}>
                 <Link
                   href={l.href}
